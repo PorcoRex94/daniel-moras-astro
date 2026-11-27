@@ -19,7 +19,7 @@ No completar `PUBLIC_CONTACT_FORM_ENDPOINT` ni declarar el formulario operativo 
 
 ## Instalación en Hostinger
 
-1. Para revisión, construir con `SITE_URL=https://subdominio-de-revision` y `SITE_INDEXING=false`. Para producción, usar el dominio definitivo y `SITE_INDEXING=true` una vez autorizada la indexación. En ambos casos, configurar `PUBLIC_CONTACT_FORM_ENDPOINT=/api/contact.php` solo cuando ese endpoint exista. Si ya se confirmó el WhatsApp comercial, agregar `PUBLIC_WHATSAPP_NUMBER` solo en el entorno de build.
+1. Para revisión, construir con `SITE_URL=https://subdominio-de-revision` y `SITE_INDEXING=false`. Para producción, usar el dominio definitivo y `SITE_INDEXING=true` una vez autorizada la indexación. En ambos casos, configurar `PUBLIC_CONTACT_FORM_ENDPOINT=/api/contact.php` solo cuando ese endpoint exista. El número público de WhatsApp confirmado se centraliza en `src/lib/commercial-contact.js` y puede configurarse mediante `PUBLIC_WHATSAPP_NUMBER` en el entorno de build.
 2. Subir **solo** `dist/` a `public_html`.
 3. En `public_html/api/`, subir `contact.php` y `composer.json` desde `hosting/contact-endpoint/`.
 4. Crear fuera de `public_html` el archivo `private/contact.config.php` copiando `contact.config.example.php`. Completarlo en el servidor; este archivo está ignorado por Git.

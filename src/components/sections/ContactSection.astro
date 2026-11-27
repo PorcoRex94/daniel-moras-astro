@@ -1,6 +1,7 @@
 ---
 import Container from "../ui/Container.astro";
 import { getWhatsAppHref } from "../../lib/whatsapp.js";
+import { commercialContact } from "../../lib/commercial-contact.js";
 
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT?.trim() ?? "";
 const whatsappHref = getWhatsAppHref();
@@ -16,12 +17,12 @@ const contactLinks = [
         },
       ]
     : []),
-  {
+  ...commercialContact.emails.map((email) => ({
     label: "Email",
-    value: "Enviar consulta",
-    href: "mailto:daniel@danielmoras.com.ar",
+    value: email,
+    href: `mailto:${email}`,
     kind: "email",
-  },
+  })),
 ];
 ---
 
@@ -213,7 +214,7 @@ const contactLinks = [
     const fields = ["name", "email", "phone", "company", "category", "message"];
     const requestIdField = form.querySelector("[data-contact-request-id]");
     const messageField = form.elements.namedItem("message");
-    const whatsappLink = form.querySelector("[data-contact-whatsapp='true']");
+    const whatsappLink = form.closest(".contact-section")?.querySelector("[data-contact-whatsapp='true']");
     let isSubmitting = false;
 
     const createRequestId = () => {

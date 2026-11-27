@@ -10,6 +10,6 @@ assert.equal(normalizeWhatsAppNumber("000"), "");
 assert.equal(normalizeWhatsAppNumber(""), "");
 assert.equal(getConsultationMessage(" Flora J-230E "), "Hola Daniel, quiero consultar por Flora J-230E.");
 assert.equal(getConsultationMessage(""), "");
-assert.equal(getWhatsAppHref("Consulta"), "");
+assert.equal(getWhatsAppHref("Consulta"), "https://wa.me/5491166722505?text=Consulta");
 
-console.log("Configuración de WhatsApp validada sin número comercial configurado.");
+console.log("Configuración y mensaje de WhatsApp comercial validados.");

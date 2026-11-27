@@ -17,6 +17,8 @@ import Header from "../components/layout/Header.astro";
 import FloatingChat from "../components/layout/FloatingChat.astro";
 import SiteFooter from "../components/layout/SiteFooter.astro";
 import { getSiteUrl, isSiteIndexingEnabled } from "../lib/site-url.js";
+import { commercialContact } from "../lib/commercial-contact.js";
+import { commercialWhatsAppNumber } from "../lib/whatsapp.js";
 
 const {
   title = "Daniel Moras | Soluciones de impresión industrial",
@@ -38,6 +40,8 @@ const baseSchema = isIndexable ? [
     "@id": `${siteUrl}/#organization`,
     name: "Daniel Moras",
     url: siteUrl,
+    email: commercialContact.emails,
+    ...(commercialWhatsAppNumber ? { telephone: `+${commercialWhatsAppNumber}` } : {}),
     logo: new URL("/images/logo-daniel-moras.png", siteUrl).toString(),
     image: imageUrl,
     description:

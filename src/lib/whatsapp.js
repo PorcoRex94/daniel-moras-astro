@@ -1,3 +1,5 @@
+import { commercialContact } from "./commercial-contact.js";
+
 const internationalNumberPattern = /^[1-9]\d{7,14}$/;
 
 export function normalizeWhatsAppNumber(value) {
@@ -9,7 +11,7 @@ export function normalizeWhatsAppNumber(value) {
 const publicEnv = import.meta.env ?? {};
 
 export const commercialWhatsAppNumber = normalizeWhatsAppNumber(
-  publicEnv.PUBLIC_WHATSAPP_NUMBER,
+  publicEnv.PUBLIC_WHATSAPP_NUMBER ?? commercialContact.whatsappNumber,
 );
 
 export function getConsultationMessage(subject) {

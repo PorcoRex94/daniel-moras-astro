@@ -1,5 +1,6 @@
 ---
 import { getWhatsAppHref } from "../../lib/whatsapp.js";
+import { commercialContact } from "../../lib/commercial-contact.js";
 
 const whatsappHref = getWhatsAppHref();
 ---
@@ -30,7 +31,7 @@ const whatsappHref = getWhatsAppHref();
           WhatsApp
         </a>
       )}
-      <a href="mailto:daniel@danielmoras.com.ar">daniel@danielmoras.com.ar</a>
+      {commercialContact.emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}
     </div>
   </div>
 
