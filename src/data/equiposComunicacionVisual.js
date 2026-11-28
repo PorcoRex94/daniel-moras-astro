@@ -1,7 +1,119 @@
 const imageBase = "/images/equipos/comunicacion-visual";
 const pdfBase = "/pdfs/equipos";
 
+export const sagaFc6290 = {
+  id: "saga-fc6290",
+  name: "Saga FC6290",
+  brand: "Saga",
+  family: "plotters-trimmers",
+  subgroup: "plotters-corte",
+  shortDescription: "Mesa de corte con alimentación en rollo y cámara CCD para transferencias, vinilos y materiales gráficos.",
+  longDescription: "La Saga FC6290 es una mesa de corte con alimentación desde rollo para trabajos gráficos y transferencias textiles. Su cámara CCD permite reconocer marcas y códigos QR para el corte de contornos. Puede evaluarse para procesos de personalización, gráfica y terminación que utilicen materiales compatibles.",
+  metaDescription: "Saga FC6290: mesa de corte con alimentación en rollo, cámara CCD y área de corte de 640 × 880 mm.",
+  image: `${imageBase}/saga-fc6290-isd.webp`,
+  video: null,
+  pdf: `${pdfBase}/ISD-Saga-FC6290.pdf`,
+  pageReady: true,
+  featured: false,
+  applications: [
+    { title: "Transferencias textiles", text: "Corte de contornos de transferencias DTF y materiales compatibles para personalización." },
+    { title: "Gráfica y señalización", text: "Procesamiento de vinilos, papel y films compatibles con el sistema de corte." },
+  ],
+  features: [
+    { title: "Área de corte", text: "Área declarada de 640 × 880 mm, con alimentación de rollos de hasta 600 mm de ancho." },
+    { title: "Registro óptico", text: "Cámara CCD para reconocer marcas y códigos QR." },
+    { title: "Velocidad y presión", text: "Velocidad máxima declarada de 700 mm/s y presión máxima de 750 gf." },
+    { title: "Conexiones", text: "Conectividad USB, LAN y Wi-Fi." },
+  ],
+  consultationNotes: ["Materiales y formatos a cortar.", "Producción estimada y flujo de trabajo requerido."],
+  relatedRubroLinks: ["comunicacionVisual", "textil"],
+  order: 50,
+};
+
 export const equiposComunicacionVisual = [
+  sagaFc6290,
+  ...[
+    { id: "allwin-aw-3200d-uv", name: "Allwin AW-3200D UV", width: "3,20 m", heads: "Konica Minolta KM1024A, en tres filas", speed: "120 m²/h" },
+    { id: "allwin-aw-5300-uv", name: "Allwin AW-5300 UV", width: "5,30 m", heads: "Konica Minolta KM1024i o KM1024A, en cuatro filas", speed: "176 m²/h" },
+  ].map((model) => ({
+    id: model.id, name: model.name, brand: "Allwin", family: "impresion-uv", subgroup: "uv-rollo-a-rollo",
+    shortDescription: `Impresora UV LED rollo a rollo de ${model.width} para gráfica doble faz.`,
+    longDescription: `La ${model.name} es una impresora UV LED de la serie AW, orientada a la producción de gráfica en rollo con impresión doble faz. Su ancho de ${model.width} permite evaluarla para trabajos de exhibición y señalización sobre materiales flexibles compatibles.`,
+    metaDescription: `${model.name}: impresión UV LED doble faz en rollo de ${model.width}.`,
+    image: `${imageBase}/${model.id}-isd.webp`, video: "https://www.youtube.com/embed/K9vtNXJZ-ao", pdf: `${pdfBase}/ISD-${model.id}.pdf`, pageReady: true, featured: false,
+    applications: [
+      { title: "Gráfica doble faz", text: "Producción de piezas impresas por ambas caras sobre materiales flexibles compatibles." },
+      { title: "Señalización y exhibición", text: "Trabajos en lona, vinilo y películas compatibles con impresión UV." },
+    ],
+    features: [
+      { title: "Ancho de impresión", text: `Hasta ${model.width}.` },
+      { title: "Cabezales", text: model.heads + "." },
+      { title: "Productividad", text: `Hasta ${model.speed} según el modo de impresión y la configuración.` },
+      { title: "Tecnología", text: "Impresión UV LED con capacidad doble faz." },
+    ],
+    consultationNotes: ["Materiales y ancho de los rollos.", "Configuración y productividad requeridas para impresión doble faz."],
+    relatedRubroLinks: ["comunicacionVisual"], order: 50,
+  })),
+  {
+    id: "allwin-hb6600-uv", name: "Allwin HB6600 UV", brand: "Allwin",
+    family: "impresion-uv", subgroup: "uv-hibrida",
+    shortDescription: "Impresora UV híbrida de 6,60 m para materiales rígidos y flexibles.",
+    longDescription: "La Allwin HB6600 UV combina impresión sobre materiales rígidos y flexibles con curado UV LED. Su ancho declarado de 6,60 m y la posibilidad de alimentar dos rollos permiten evaluarla para producción gráfica de gran formato. La configuración de cabezales y colores se define según las necesidades del trabajo.",
+    metaDescription: "Allwin HB6600 UV: impresora híbrida UV LED de 6,60 m para producción gráfica de gran formato.",
+    image: `${imageBase}/allwin-hb6600-isd.webp`, video: null, pdf: `${pdfBase}/ISD-Allwin-HB6600-UV.pdf`, pageReady: true, featured: false,
+    applications: [
+      { title: "Gráfica de gran formato", text: "Producción sobre soportes rígidos y materiales flexibles compatibles." },
+      { title: "Producción en rollo", text: "Permite trabajar con dos rollos de 1,52 m simultáneamente según la configuración." },
+    ],
+    features: [
+      { title: "Ancho de impresión", text: "Ancho máximo declarado de 6,60 m." },
+      { title: "Cabezales y tintas", text: "Cabezales Konica Minolta KM1024A y configuración CMYK; blanco, barniz y colores claros disponibles según configuración." },
+      { title: "Productividad", text: "Hasta 235 m²/h en la configuración y modo de impresión indicados por el fabricante." },
+      { title: "Espesor", text: "Admite materiales de hasta 25 mm de espesor." },
+    ],
+    consultationNotes: ["Materiales, espesores y anchos de trabajo.", "Configuración de cabezales, colores y requisitos de instalación."],
+    relatedRubroLinks: ["comunicacionVisual"], order: 50,
+  },
+  {
+    id: "allwin-e5300-uv", name: "Allwin E5300 UV", brand: "Allwin",
+    family: "impresion-uv", subgroup: "uv-rollo-a-rollo",
+    shortDescription: "Impresora UV LED rollo a rollo de 5,30 m para gráfica flexible de gran formato.",
+    longDescription: "La Allwin E5300 UV es una impresora rollo a rollo destinada a materiales flexibles de gran formato. Emplea curado UV LED y puede configurarse con cabezales Konica Minolta para producción de gráfica comercial sobre sustratos compatibles.",
+    metaDescription: "Allwin E5300 UV: impresión rollo a rollo de 5,30 m con curado UV LED.",
+    image: `${imageBase}/allwin-e5300-isd.webp`, video: null, pdf: null, pageReady: true, featured: false,
+    applications: [
+      { title: "Gráfica en rollo", text: "Impresión de lonas, vinilos y películas flexibles compatibles." },
+      { title: "Comunicación de gran formato", text: "Producción de piezas gráficas para señalización y exhibición." },
+    ],
+    features: [
+      { title: "Ancho de impresión", text: "Hasta 5,30 m de ancho de impresión." },
+      { title: "Cabezales", text: "Configuraciones declaradas con 8 o 16 cabezales Konica Minolta KM1024A." },
+      { title: "Velocidad", text: "Hasta 212 m²/h en el modo y la configuración indicados por ISD." },
+      { title: "Tintas", text: "Curado UV LED y configuración CMYK con blanco." },
+    ],
+    consultationNotes: ["Materiales y ancho de los rollos.", "Configuración de cabezales, productividad y requisitos de instalación."],
+    relatedRubroLinks: ["comunicacionVisual"], order: 50,
+  },
+  {
+    id: "flora-xtra3300h-plus", name: "Flora XTRA3300H Plus", brand: "Flora",
+    family: "impresion-uv", subgroup: "uv-hibrida",
+    shortDescription: "Impresora híbrida UV LED de 3,30 m para soportes rígidos y flexibles.",
+    longDescription: "La Flora XTRA3300H Plus es una impresora híbrida UV LED para producción gráfica sobre materiales rígidos y flexibles. Su ancho de 3,30 m y sus alternativas de cabezales y tintas permiten evaluar distintas configuraciones para señalización, exhibición y trabajos industriales.",
+    metaDescription: "Flora XTRA3300H Plus: impresora híbrida UV LED de 3,30 m para soportes rígidos y flexibles.",
+    image: `${imageBase}/flora-xtra3300h-plus-isd.webp`, video: "https://www.youtube.com/embed/tZd1ge0v6m0", pdf: `${pdfBase}/ISD-Flora-XTRA3300H-Plus.pdf`, pageReady: true, featured: false,
+    applications: [
+      { title: "Gráfica sobre rígidos", text: "Producción de piezas de exhibición y señalización sobre placas compatibles." },
+      { title: "Materiales flexibles", text: "Impresión de gráfica en rollo sobre sustratos compatibles." },
+    ],
+    features: [
+      { title: "Ancho y espesor", text: "Ancho de impresión de hasta 3,30 m y materiales de hasta 50 mm de espesor." },
+      { title: "Cabezales", text: "Alternativas de cabezales Konica Minolta KM1024A o Epson T3200 según configuración." },
+      { title: "Tintas UV LED", text: "Configuraciones de 4 a 10 colores, con blanco y barniz opcionales." },
+      { title: "Automatización", text: "Carga y descarga automática disponibles como opción." },
+    ],
+    consultationNotes: ["Tipo y espesor de materiales.", "Configuración de cabezales, tintas y automatización requerida."],
+    relatedRubroLinks: ["comunicacionVisual"], order: 50,
+  },
   /* =======================================================
      IMPRESIÓN FLEXIBLE — ECOSOLVENTE / ROLLO A ROLLO
      ======================================================= */

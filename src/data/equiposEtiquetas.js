@@ -2,6 +2,47 @@ const imageBase = "/images/equipos/etiquetas";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposEtiquetas = [
+  ...[
+    { model: "LC-350", width: 350, familyName: "estándar", imageName: "estandar", mode: "Integra troquelado láser, corte longitudinal y corte en hoja para trabajos desde bobina." },
+    { model: "LC-520", width: 520, familyName: "estándar", imageName: "estandar", mode: "Integra troquelado láser, corte longitudinal y corte en hoja para trabajos desde bobina." },
+    { model: "LC-350F", width: 350, familyName: "híbrida F", imageName: "hibrida", mode: "Permite alternar entre producción rollo a rollo y rollo a pieza." },
+    { model: "LC-520F", width: 520, familyName: "híbrida F", imageName: "hibrida", mode: "Permite alternar entre producción rollo a rollo y rollo a pieza." },
+    { model: "LC-350B", width: 350, familyName: "cerrada B", imageName: "cerrada", mode: "Cuenta con una zona de procesamiento cerrada y está orientada a la terminación de etiquetas." },
+    { model: "LC-520B", width: 520, familyName: "cerrada B", imageName: "cerrada", mode: "Cuenta con una zona de procesamiento cerrada y está orientada a la terminación de etiquetas." },
+  ].map((item) => ({
+    id: `golden-laser-${item.model.toLowerCase()}`,
+    name: `Golden Laser ${item.model}`,
+    brand: "Golden Laser",
+    family: "terminacion-etiquetas",
+    subgroup: "corte-laser-etiquetas",
+    shortDescription: `Sistema de corte láser digital para etiquetas, con banda de hasta ${item.width} mm. Imagen de referencia de la familia ${item.familyName}.`,
+    longDescription: `La Golden Laser ${item.model} es una solución de corte láser digital para etiquetas y materiales flexibles en bobina. ${item.mode} Admite un ancho máximo de banda de ${item.width} mm según la documentación comercial. La fotografía es una imagen de referencia de la familia ${item.familyName} y no identifica una variante de ancho específica.`,
+    metaDescription: `Golden Laser ${item.model}: sistema láser de la familia ${item.familyName} para etiquetas en banda de hasta ${item.width} mm.`,
+    image: `${imageBase}/golden-laser-${item.imageName}-referencia.webp`,
+    imageAlt: `Imagen de referencia de la familia ${item.familyName} de Golden Laser`,
+    video: null,
+    pdf: null,
+    pageReady: true,
+    featured: false,
+    applications: [
+      { title: "Etiquetas en bobina", text: "Terminación de etiquetas y materiales autoadhesivos compatibles mediante corte láser digital." },
+      { title: "Trabajos de formas variables", text: "Producción de diseños con contornos diversos sin utilizar troqueles físicos." },
+    ],
+    features: [
+      { title: "Ancho máximo de banda", text: `Hasta ${item.width} mm, de acuerdo con la documentación comercial.` },
+      { title: "Familia de equipo", text: item.mode },
+      { title: "Corte digital", text: "El proceso láser permite preparar trabajos a partir de archivos digitales." },
+      { title: "Configuración", text: "La cantidad de cabezales, la potencia y los módulos disponibles dependen de la configuración a consultar." },
+    ],
+    consultationNotes: [
+      "Tipo de etiquetas, materiales y ancho de bobina.",
+      "Modo de producción, volumen y terminación requeridos.",
+      "Configuración de cabezales, potencia y módulos opcionales.",
+      "Requisitos eléctricos y condiciones de instalación: confirmar para la configuración ofrecida.",
+    ],
+    relatedRubroLinks: ["etiquetas"],
+    order: 50,
+  })),
   /* =======================================================
      IMPRESIÓN DIGITAL DE ETIQUETAS
      ======================================================= */

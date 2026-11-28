@@ -67,6 +67,11 @@ export const familiasRubros = {
           description:
             "Sistemas industriales para imprimir directamente sobre diferentes tejidos preparados.",
         },
+        {
+          id: "fijado-textil",
+          title: "Termofijado textil",
+          description: "Sistemas de tratamiento térmico para textiles impresos compatibles.",
+        },
       ],
     },
     {
@@ -99,6 +104,11 @@ export const familiasRubros = {
           title: "Corte láser textil",
           description:
             "Equipos para corte de telas impresas mediante reconocimiento y tecnología láser.",
+        },
+        {
+          id: "corte-transferencias",
+          title: "Corte de transferencias",
+          description: "Equipos para cortar transferencias y materiales gráficos compatibles.",
         },
       ],
     },

@@ -111,7 +111,7 @@ const shouldUseWideCards =
 
                     <img
                       src={item.image}
-                      alt={`${item.name}, equipo de ${item.brand}`}
+                      alt={item.imageAlt ?? `${item.name}, equipo de ${item.brand}`}
                       width="720"
                       height="480"
                       loading="lazy"
@@ -337,7 +337,7 @@ const shouldUseWideCards =
                                 <div class="rubro-equipment-product__image">
                                   <img
                                     src={item.image}
-                                    alt={`${item.name}, equipo de ${item.brand}`}
+                                    alt={item.imageAlt ?? `${item.name}, equipo de ${item.brand}`}
                                     width="720"
                                     height="480"
                                     loading="lazy"

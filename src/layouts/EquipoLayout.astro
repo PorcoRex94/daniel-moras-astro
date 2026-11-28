@@ -159,7 +159,7 @@ const contactHref = `/?equipo=${encodeURIComponent(equipo.name)}#contacto`;
 
             <img
               src={equipo.image}
-              alt={`${equipo.name}, equipo de ${equipo.brand}`}
+              alt={equipo.imageAlt ?? `${equipo.name}, equipo de ${equipo.brand}`}
               width="1400"
               height="820"
               loading="eager"
@@ -343,7 +343,7 @@ const contactHref = `/?equipo=${encodeURIComponent(equipo.name)}#contacto`;
                   <div class="equipo-related-card__image">
                     <img
                       src={item.image}
-                      alt={`${item.name}, equipo de ${item.brand}`}
+                      alt={item.imageAlt ?? `${item.name}, equipo de ${item.brand}`}
                       loading="lazy"
                       decoding="async"
                     />

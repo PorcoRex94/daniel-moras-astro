@@ -1,9 +1,36 @@
+import { sagaFc6290 } from "./equiposComunicacionVisual.js";
+
 const defaultImage = "/images/rubros/textil.webp";
 
 const imageBase = "/images/equipos/textil";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposTextil = [
+  {
+    ...sagaFc6290,
+    family: "preparacion-corte",
+    subgroup: "corte-transferencias",
+    relatedRubroLinks: ["textil", "comunicacionVisual"],
+  },
+  {
+    id: "flora-dtgs1950-3m", name: "Flora DTGS1950-3M", brand: "Flora",
+    family: "impresion-directa", subgroup: "fijado-textil",
+    shortDescription: "Sistema de termofijado para el tratamiento posterior de textiles impresos.",
+    longDescription: "El Flora DTGS1950-3M es un sistema de tratamiento térmico para procesos de impresión textil. Puede evaluarse para el fijado de tejidos compatibles luego de la impresión, de acuerdo con la tinta, el material y los parámetros requeridos por cada aplicación.",
+    metaDescription: "Flora DTGS1950-3M: sistema de termofijado para el tratamiento posterior de textiles impresos.",
+    image: `${imageBase}/flora-dtgs1950-3m-isd.webp`, video: null, pdf: `${pdfBase}/ISD-Flora-DTGS1950-3M.pdf`, pageReady: true, featured: false,
+    applications: [
+      { title: "Tratamiento de textiles impresos", text: "Fijado térmico de tejidos compatibles según la tinta y el proceso de impresión." },
+      { title: "Producción textil", text: "Integración de una etapa de tratamiento posterior en flujos de impresión sobre tela." },
+    ],
+    features: [
+      { title: "Temperatura de trabajo", text: "Temperatura máxima declarada de 190 °C." },
+      { title: "Alimentación", text: "Potencia declarada de 45 kW y alimentación de 380 V / 50 Hz." },
+      { title: "Tejidos", text: "ISD menciona algodón, poliéster, seda, lycra y nylon; la compatibilidad depende de las condiciones del proceso." },
+    ],
+    consultationNotes: ["Tejido, tinta y temperatura requeridos.", "Instalación eléctrica y condiciones de integración de la línea."],
+    relatedRubroLinks: ["textil"], order: 50,
+  },
   /* =======================================================
      HD DIGITAL — IMPRESORAS DTF
      ======================================================= */
