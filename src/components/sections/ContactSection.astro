@@ -80,7 +80,6 @@ const contactLinks = [
 
     <form
       class="contact-form"
-      action={contactEndpoint || undefined}
       method="post"
       aria-describedby="contact-form-note contact-form-status"
       aria-labelledby="contact-form-title"
@@ -103,6 +102,7 @@ const contactLinks = [
             autocomplete="name"
             maxlength="100"
             aria-describedby="contact-name-error"
+            disabled
             required
           />
           <span class="contact-form__error" id="contact-name-error" data-error-for="name" hidden></span>
@@ -117,6 +117,7 @@ const contactLinks = [
             autocomplete="organization"
             maxlength="120"
             aria-describedby="contact-company-error"
+            disabled
           />
           <span class="contact-form__error" id="contact-company-error" data-error-for="company" hidden></span>
         </label>
@@ -133,6 +134,7 @@ const contactLinks = [
             inputmode="email"
             maxlength="254"
             aria-describedby="contact-email-error"
+            disabled
             required
           />
           <span class="contact-form__error" id="contact-email-error" data-error-for="email" hidden></span>
@@ -148,6 +150,7 @@ const contactLinks = [
             inputmode="tel"
             maxlength="40"
             aria-describedby="contact-phone-error"
+            disabled
             required
           />
           <span class="contact-form__error" id="contact-phone-error" data-error-for="phone" hidden></span>
@@ -156,7 +159,7 @@ const contactLinks = [
 
       <label>
         Rubro
-        <select name="category" aria-describedby="contact-category-error">
+        <select name="category" aria-describedby="contact-category-error" disabled>
           <option value="">Seleccionar rubro</option>
           <option value="packaging">Packaging</option>
           <option value="textil">Industria textil</option>
@@ -176,6 +179,7 @@ const contactLinks = [
           maxlength="2000"
           aria-describedby="contact-message-error"
           placeholder="Contanos qué necesitás producir, sobre qué material, volumen aproximado o qué equipo estás evaluando."
+          disabled
         ></textarea>
         <span class="contact-form__error" id="contact-message-error" data-error-for="message" hidden></span>
       </label>
@@ -183,15 +187,17 @@ const contactLinks = [
       <div class="contact-form__honeypot" aria-hidden="true">
         <label>
           Sitio web
-          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          <input type="text" name="website" tabindex="-1" autocomplete="off" disabled />
         </label>
       </div>
 
       <input type="hidden" name="requestId" value="" data-contact-request-id />
 
-      <button type="submit" aria-describedby="contact-form-note">
+      <button type="button" aria-describedby="contact-form-note" data-contact-submit disabled>
         Enviar consulta
       </button>
+
+      <noscript><p role="status">Para enviar el formulario necesitás activar JavaScript. También podés consultarnos por WhatsApp o email.</p></noscript>
 
       <p class="contact-form__status" id="contact-form-status" data-contact-status role="status" aria-live="polite" hidden></p>
 
@@ -208,7 +214,7 @@ const contactLinks = [
   const form = document.querySelector("[data-contact-form]");
 
   if (form instanceof HTMLFormElement) {
-    const submitButton = form.querySelector('button[type="submit"]');
+    const submitButton = form.querySelector("[data-contact-submit]");
     const status = form.querySelector("[data-contact-status]");
     const endpoint = form.dataset.contactEndpoint?.trim() ?? "";
     const fields = ["name", "email", "phone", "company", "category", "message"];
@@ -306,6 +312,14 @@ const contactLinks = [
       }
     };
 
+    [...fields, "website"].forEach((name) => {
+      const field = getField(name);
+      if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) field.disabled = false;
+    });
+    if (submitButton instanceof HTMLButtonElement) {
+      submitButton.type = "submit";
+      submitButton.disabled = false;
+    }
     setRequestId();
     applyConsultationContext();
 
@@ -335,12 +349,6 @@ const contactLinks = [
         return;
       }
 
-      if (payload.website) {
-        form.reset();
-        setStatus("success", "Gracias. Recibimos tu consulta.");
-        return;
-      }
-
       if (!endpoint) {
         setStatus(
           "error",
@@ -352,7 +360,7 @@ const contactLinks = [
       try {
         const endpointUrl = new URL(endpoint, window.location.origin);
 
-        if (endpointUrl.origin !== window.location.origin && endpointUrl.protocol !== "https:") {
+        if (endpointUrl.origin !== window.location.origin || (endpointUrl.protocol !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1")) {
           throw new Error("unsafe-endpoint");
         }
 
@@ -371,6 +379,18 @@ const contactLinks = [
             fields.forEach((fieldName) => setFieldError(fieldName, responseBody.errors[fieldName]));
           }
 
+          if (responseBody?.code === "delivery_unknown" || responseBody?.code === "request_conflict") {
+            setStatus("error", "No pudimos confirmar el envío. Antes de volver a enviarlo, contactanos por WhatsApp o email para evitar duplicados.");
+            return;
+          }
+          if (responseBody?.code === "rate_limited") {
+            setStatus("error", "Se alcanzó el límite de consultas. Esperá unos minutos o contactanos por WhatsApp o email.");
+            return;
+          }
+          if (responseBody?.code === "validation") {
+            setStatus("error", "Revisá los campos marcados antes de enviar la consulta.");
+            return;
+          }
           throw new Error("send-failed");
         }
 
@@ -381,7 +401,7 @@ const contactLinks = [
       } catch {
         setStatus(
           "error",
-          "No pudimos enviar la consulta. Revisá los datos e intentá nuevamente o contactanos por WhatsApp o email.",
+          "No pudimos confirmar el envío. Conservamos tus datos; contactanos por WhatsApp o email antes de volver a enviarlos.",
         );
       } finally {
         setSubmitting(false);

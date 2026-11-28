@@ -7,8 +7,10 @@ export const contactFieldLimits = Object.freeze({
   message: 2000,
 });
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const phoneCharactersPattern = /^[0-9+().\s-]+$/;
+const emailPattern = /^[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+const phoneCharactersPattern = /^[0-9+(). -]+$/;
+const fieldControlsPattern = /[\x00-\x1f\x7f]/;
+const messageControlsPattern = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/;
 
 const toText = (value) => (typeof value === "string" ? value.trim() : "");
 
@@ -21,13 +23,15 @@ export function validateContactPayload(values) {
 
   if (!name) {
     errors.name = "Ingresá tu nombre.";
+  } else if (fieldControlsPattern.test(name)) {
+    errors.name = "Ingresá un nombre válido.";
   } else if (name.length > contactFieldLimits.name) {
     errors.name = "El nombre no puede superar los 100 caracteres.";
   }
 
   if (!email) {
     errors.email = "Ingresá tu email.";
-  } else if (email.length > contactFieldLimits.email || !emailPattern.test(email)) {
+  } else if (email.length > contactFieldLimits.email || !emailPattern.test(email) || email.split("@")[0].length > 64 || email.split("@")[1].split(".").some((label) => label.length > 63) || email.split("@")[0].startsWith(".") || email.split("@")[0].endsWith(".") || email.includes("..")) {
     errors.email = "Ingresá un email válido.";
   }
 
@@ -47,7 +51,9 @@ export function validateContactPayload(values) {
   for (const field of optionalFields) {
     const value = toText(values[field]);
 
-    if (value.length > contactFieldLimits[field]) {
+    if ((field === "message" ? messageControlsPattern : fieldControlsPattern).test(value)) {
+      errors[field] = "Ingresá un texto válido.";
+    } else if (value.length > contactFieldLimits[field]) {
       errors[field] = `Este campo no puede superar los ${contactFieldLimits[field]} caracteres.`;
     }
   }
