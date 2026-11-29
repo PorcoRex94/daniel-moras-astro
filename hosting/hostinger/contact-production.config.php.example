@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+// Instalar únicamente fuera de public_html, junto a la configuración de staging
+// ya verificada. Este archivo no contiene la contraseña SMTP.
+$config = require __DIR__ . '/contact-smtp-nuevo.config.php';
+if (!is_array($config)) {
+    throw new RuntimeException('Configuración de contacto no disponible.');
+}
+
+// Ambas variantes responden actualmente por HTTPS. La canónica definitiva debe
+// decidirse al publicar; el servidor puede redirigir la otra variante.
+$config['allowedOrigins'] = [
+    'https://danielmoras.com.ar',
+    'https://www.danielmoras.com.ar',
+];
+
+return $config;

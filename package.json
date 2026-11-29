@@ -15,6 +15,7 @@
     "validate:contact:contract": "node hosting/contact-endpoint/tests/contract-test.mjs",
     "validate:contact:http": "node hosting/contact-endpoint/tests/http-test.mjs",
     "validate:links": "node scripts/validate-links.mjs",
+    "build:hostinger:redirects": "node scripts/build-hostinger-redirects.mjs",
     "validate:seo": "node scripts/validate-seo.mjs",
     "validate:whatsapp": "node scripts/validate-whatsapp.mjs",
     "preview": "astro preview",
