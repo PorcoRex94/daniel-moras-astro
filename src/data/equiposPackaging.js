@@ -1,7 +1,10 @@
+import { sagaSerieAsc } from "./familiasRecuperadas.js";
+
 const imageBase = "/images/equipos/packaging";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposPackaging = [
+  { ...sagaSerieAsc, family: "troquelado-digital", subgroup: "mesas-carga-automatica" },
   {
     id: "flora-roc-880", name: "Flora ROC 880", brand: "Flora",
     family: "impresion-packaging", subgroup: "inkjet-hoja-bobina",

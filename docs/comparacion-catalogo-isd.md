@@ -6,7 +6,7 @@ La columna de destino indica rutas locales del sitio. «Parcial» identifica ser
 
 | Modelo o serie en ISD | Rubro | Origen ISD | Destino o estado en Daniel Moras |
 | --- | --- | --- | --- |
-| Allwin EP1600 | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep1600/) | Existentes: [EP1601](/equipos/allwin-ep1601), [EP1602/04](/equipos/allwin-ep1602-ep1604), [EP1603/06](/equipos/allwin-ep1603-ep1606) |
+| Allwin EP1600 | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep1600/) | [Serie EP1600](/equipos/allwin-serie-ep1600) y fichas [EP1601](/equipos/allwin-ep1601), [EP1602/04](/equipos/allwin-ep1602-ep1604), [EP1603/06](/equipos/allwin-ep1603-ep1606); EP1608 se menciona en la ficha de familia. |
 | Allwin EP2000 | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep2000/) | Existente: [EP2000](/equipos/allwin-ep2000) |
 | Allwin EP3200 | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep3200/) | Existente: [EP3200](/equipos/allwin-ep3200) |
 | Allwin KM3200 | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-km3200/) | Serie representada por [C512i](/equipos/allwin-c512i), [C1024i Pro](/equipos/allwin-c1024i-pro) y [C9888H](/equipos/allwin-c9888h) |
@@ -29,7 +29,7 @@ La columna de destino indica rutas locales del sitio. «Parcial» identifica ser
 | Kartech GK | Comunicación visual / Packaging | [ISD](https://isdsa.com.ar/equipos/kartech-serie-gk/) | Existente: [Serie GK](/equipos/kartech-serie-gk) |
 | Kartech KF | Comunicación visual / Packaging | [ISD](https://isdsa.com.ar/equipos/kartech-serie-kf/) | Existente: [Serie KF](/equipos/kartech-serie-kf) |
 | Kartech KH-1316 | Comunicación visual / Packaging | [ISD](https://isdsa.com.ar/equipos/kartech-kh-1316/) | Existente: [KH-1316](/equipos/kartech-kh1316) |
-| Saga ASC | Comunicación visual / Packaging | [ISD](https://isdsa.com.ar/equipos/saga-serie-asc/) | Parcial: [ASC2301](/equipos/saga-sg-asc2301); ASC1907A y ASC2312 pendientes de recursos verificados. |
+| Saga ASC | Comunicación visual / Packaging | [ISD](https://isdsa.com.ar/equipos/saga-serie-asc/) | [Serie ASC](/equipos/saga-serie-asc) y ficha individual [ASC2301](/equipos/saga-sg-asc2301); ASC1907A y ASC2312 se mencionan en la ficha de familia. |
 | Saga CIIP | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/saga-serie-ciip/) | Existente: [Serie SG-CIIP](/equipos/saga-serie-sg-ciip) |
 | Saga SC30II PRO+ | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/saga-sc30ii-pro-plus/) | Posible equivalencia con [SG-SC30II Pro](/equipos/saga-sg-sc30ii-pro); confirmar sufijo y versión antes de duplicar. |
 | Saga SC2310 | Comunicación visual / Packaging | [ISD](https://isdsa.com.ar/equipos/saga-sc2310/) | Existente: [SG-SC2310](/equipos/saga-sg-sc2310) |
@@ -49,7 +49,7 @@ La columna de destino indica rutas locales del sitio. «Parcial» identifica ser
 | Flora FP1350 | Packaging | [ISD](https://isdsa.com.ar/equipos/flora-fp1350/) | Existente: [FP1350](/equipos/flora-fp1350), actualmente listada en Etiquetas. |
 | Saga ASF420 | Packaging / Comunicación visual | [ISD](https://isdsa.com.ar/equipos/saga-asf420/) | Existente: [SG-ASF420](/equipos/saga-sg-asf420) |
 | Flora Serie J | Etiquetas | [ISD](https://isdsa.com.ar/equipos/flora-serie-j/) | Parcial: [J-230E](/equipos/flora-j-230e), [J-350GT](/equipos/flora-j350gt), [Orca 350](/equipos/flora-orca350); J-350 Ultra pendiente de fotografía verificable. |
-| Flora Phenix | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-phenix/) | Parcial: [440E](/equipos/flora-phenix440-e), [440](/equipos/flora-phenix440); 330 y 440 Ultra pendientes de fotografía verificable. |
+| Flora Phenix | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-phenix/) | Existentes: [330](/equipos/flora-phenix330), [440E](/equipos/flora-phenix440-e) y [440](/equipos/flora-phenix440); 440 Ultra pendiente de evaluación. La imagen y el PDF de la 330 se verificaron en ISD el 29-11-2026. |
 | Flora Swift | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-swift/) | Parcial: [Swift440](/equipos/flora-swift440); 440i, 440s, 440 Ultra y 660 Ultra pendientes de fotografía verificable. |
 
 ## Diferencias para revisión

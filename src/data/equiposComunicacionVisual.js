@@ -1,3 +1,5 @@
+import { allwinSerieEp1600, sagaSerieAsc } from "./familiasRecuperadas.js";
+
 const imageBase = "/images/equipos/comunicacion-visual";
 const pdfBase = "/pdfs/equipos";
 
@@ -31,6 +33,8 @@ export const sagaFc6290 = {
 };
 
 export const equiposComunicacionVisual = [
+  { ...allwinSerieEp1600, family: "impresion-flexible", subgroup: "ecosolvente-solvente" },
+  { ...sagaSerieAsc, family: "plotters-trimmers", subgroup: "plotters-corte" },
   sagaFc6290,
   ...[
     { id: "allwin-aw-3200d-uv", name: "Allwin AW-3200D UV", width: "3,20 m", heads: "Konica Minolta KM1024A, en tres filas", speed: "120 m²/h" },

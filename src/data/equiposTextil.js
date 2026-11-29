@@ -1,4 +1,5 @@
 import { sagaFc6290 } from "./equiposComunicacionVisual.js";
+import { allwinSerieEp1600 } from "./familiasRecuperadas.js";
 
 const defaultImage = "/images/rubros/textil.webp";
 
@@ -6,6 +7,7 @@ const imageBase = "/images/equipos/textil";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposTextil = [
+  { ...allwinSerieEp1600, family: "sublimacion", subgroup: "impresion-transferencia" },
   {
     ...sagaFc6290,
     family: "preparacion-corte",

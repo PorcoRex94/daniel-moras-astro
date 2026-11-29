@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { getEquiposRelacionados } from "../data/equiposIndex";
+import { getEquipoById, getEquiposRelacionados } from "../data/equiposIndex";
 import { getSiteUrl } from "../lib/site-url.js";
 
 const { equipo } = Astro.props;
@@ -33,9 +33,14 @@ const formatLabel = (value = "") =>
 const familyLabel = formatLabel(equipo.family);
 const subgroupLabel = formatLabel(equipo.subgroup);
 
-const relatedEquipment = getEquiposRelacionados(equipo, 3);
+const selectedRelated = (equipo.relatedEquipmentIds ?? [])
+  .map((id) => getEquipoById(id))
+  .filter((item) => item?.pageReady);
+const relatedEquipment = selectedRelated.length ? selectedRelated : getEquiposRelacionados(equipo, 3);
 
-const title = `${equipo.name} | ${equipo.brand} | Daniel Moras`;
+// Hay dos fichas del mismo retrofit: distinguir la variante de etiquetas en SEO.
+const titleContext = equipo.id === "retrofit-monoprint-colorprint-etiquetas" ? " para etiquetas" : "";
+const title = `${equipo.name}${titleContext} | ${equipo.brand} | Daniel Moras`;
 
 const description =
   equipo.metaDescription ??
