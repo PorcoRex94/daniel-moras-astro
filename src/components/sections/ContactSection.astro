@@ -191,8 +191,6 @@ const contactLinks = [
         </label>
       </div>
 
-      <input type="hidden" name="requestId" value="" data-contact-request-id />
-
       <button type="button" aria-describedby="contact-form-note" data-contact-submit disabled>
         Enviar consulta
       </button>
@@ -218,22 +216,9 @@ const contactLinks = [
     const status = form.querySelector("[data-contact-status]");
     const endpoint = form.dataset.contactEndpoint?.trim() ?? "";
     const fields = ["name", "email", "phone", "company", "category", "message"];
-    const requestIdField = form.querySelector("[data-contact-request-id]");
     const messageField = form.elements.namedItem("message");
     const whatsappLink = form.closest(".contact-section")?.querySelector("[data-contact-whatsapp='true']");
     let isSubmitting = false;
-
-    const createRequestId = () => {
-      if (typeof crypto?.randomUUID === "function") return crypto.randomUUID();
-
-      return `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
-    };
-
-    const setRequestId = () => {
-      if (requestIdField instanceof HTMLInputElement) {
-        requestIdField.value = createRequestId();
-      }
-    };
 
     const consultationSubject = () => {
       const params = new URLSearchParams(window.location.search);
@@ -295,7 +280,7 @@ const contactLinks = [
       const data = new FormData(form);
 
       return Object.fromEntries(
-        ["name", "email", "phone", "company", "category", "message", "website", "requestId"].map((field) => [
+        ["name", "email", "phone", "company", "category", "message", "website"].map((field) => [
           field,
           String(data.get(field) ?? "").trim(),
         ]),
@@ -320,7 +305,6 @@ const contactLinks = [
       submitButton.type = "submit";
       submitButton.disabled = false;
     }
-    setRequestId();
     applyConsultationContext();
 
     fields.forEach((fieldName) => {
@@ -379,7 +363,7 @@ const contactLinks = [
             fields.forEach((fieldName) => setFieldError(fieldName, responseBody.errors[fieldName]));
           }
 
-          if (responseBody?.code === "delivery_unknown" || responseBody?.code === "request_conflict") {
+          if (responseBody?.code === "delivery_unknown") {
             setStatus("error", "No pudimos confirmar el envío. Antes de volver a enviarlo, contactanos por WhatsApp o email para evitar duplicados.");
             return;
           }
@@ -395,7 +379,6 @@ const contactLinks = [
         }
 
         form.reset();
-        setRequestId();
         fields.forEach((fieldName) => setFieldError(fieldName));
         setStatus("success", "Gracias. Recibimos tu consulta y te responderemos a la brevedad.");
       } catch {

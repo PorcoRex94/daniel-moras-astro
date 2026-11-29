@@ -35,7 +35,7 @@ const fakeMailer = fileURLToPath(new URL("./fake-phpmailer.php", import.meta.url
 const windowsShim = fileURLToPath(new URL("./windows-fileperms.php", import.meta.url));
 const testPayload = {
   name: "María Núñez", email: "maria@example.test", phone: "+54 11 5555 1234",
-  company: "", category: "", message: "", website: "", requestId: "request-http-valid-123456",
+  company: "", category: "", message: "", website: "",
 };
 let server;
 
@@ -44,12 +44,12 @@ function safeTempDirectory(candidate) {
   return sameParent && /^dm-contact-test-[a-f0-9]{16}$/.test(path.basename(candidate));
 }
 
-async function writeConfig({ directory = testDir, maxRequests = 100 } = {}) {
+async function writeConfig({ directory = testDir, maxRequests = 100, ccEmail = "dmoras@isdsa.com.ar", autoloadPath = path.join(vendorDir, "autoload.php") } = {}) {
   const config = {
-    recipientEmail: "destino@example.test", fromEmail: "remitente@example.test", fromName: "Prueba local",
+    recipientEmail: "daniel@danielmoras.com.ar", ccEmail, autoloadPath, fromEmail: "daniel@danielmoras.com.ar", fromName: "Prueba local",
     allowedOrigins: [`http://127.0.0.1:${port}`],
-    smtp: { host: "127.0.0.1", port: 465, encryption: "ssl", username: "fake", password: "fake" },
-    rateLimit: { directory, salt: "local-test-secret-".repeat(3), maxRequests, windowSeconds: 900 },
+    smtp: { host: "smtp.hostinger.com", port: 465, encryption: "ssl", username: "daniel@danielmoras.com.ar", password: "fake" },
+    rateLimit: { directory, maxRequests, windowSeconds: 900 },
   };
   const encoded = Buffer.from(JSON.stringify(config)).toString("base64");
   await writeFile(configFile, `<?php return json_decode(base64_decode('${encoded}'), true, 512, JSON_THROW_ON_ERROR);\n`);
@@ -111,47 +111,50 @@ try {
   assert.equal(sent.status, 200);
   assert.deepEqual(await sent.json(), { ok: true, code: "sent" });
   const [record] = await deliveries();
-  assert.equal(record.recipient, "destino@example.test");
+  assert.equal(record.from, "daniel@danielmoras.com.ar");
+  assert.equal(record.recipient, "daniel@danielmoras.com.ar");
+  assert.equal(record.cc, "dmoras@isdsa.com.ar");
   assert.equal(record.replyTo, "maria@example.test");
+  assert.equal(record.smtpHost, "smtp.hostinger.com");
+  assert.equal(record.smtpPort, 465);
+  assert.equal(record.smtpEncryption, "ssl");
+  assert.equal(record.smtpUser, "daniel@danielmoras.com.ar");
   assert.equal(record.subject, "Nueva consulta web — Daniel Moras");
   assert.match(record.body, /María Núñez/);
-  const duplicate = await post(testPayload);
-  assert.equal(duplicate.status, 200);
-  assert.equal((await duplicate.json()).duplicate, true);
-  assert.equal((await deliveries()).length, 1);
-  assert.equal((await post({ ...testPayload, message: "cambio" })).status, 409);
-  const required = await post({ ...testPayload, name: "", email: "", phone: "", requestId: "request-http-required-12345" });
+  await writeConfig({ ccEmail: "correo-invalido" });
+  assert.equal((await post({ ...testPayload })).status, 503);
+  await writeConfig({ autoloadPath: path.join(apiDir, "contact-core.php") });
+  assert.equal((await post({ ...testPayload })).status, 503);
+  await writeConfig();
+  const required = await post({ ...testPayload, name: "", email: "", phone: "" });
   assert.equal(required.status, 422);
   const requiredErrors = (await required.json()).errors;
   assert.ok(requiredErrors.name && requiredErrors.email && requiredErrors.phone);
-  const invalid = await post({ ...testPayload, email: "invalido", requestId: "request-http-invalid-12345" });
+  const invalid = await post({ ...testPayload, email: "invalido" });
   assert.equal(invalid.status, 422);
   assert.ok((await invalid.json()).errors.email);
-  const controls = await post({ ...testPayload, phone: "+54\n1155551234", company: "Empresa\nTeléfono: otro", requestId: "request-http-controls-12345" });
+  const controls = await post({ ...testPayload, phone: "+54\n1155551234", company: "Empresa\nTeléfono: otro" });
   assert.equal(controls.status, 422);
   const controlErrors = (await controls.json()).errors;
   assert.ok(controlErrors.phone && controlErrors.company);
-  assert.equal((await post({ ...testPayload, website: "bot", requestId: "request-http-honey-123456" })).status, 400);
+  assert.equal((await post({ ...testPayload, website: "bot" })).status, 400);
 
-  const failedPayload = { ...testPayload, message: "SMTP_SIMULADO", requestId: "request-http-smtp-failure-123" };
+  const failedPayload = { ...testPayload, message: "SMTP_SIMULADO" };
   const failed = await post(failedPayload);
   assert.equal(failed.status, 503);
   assert.equal((await failed.json()).code, "delivery_unknown");
-  const uncertain = await post(failedPayload);
-  assert.equal(uncertain.status, 409);
-  assert.equal((await uncertain.json()).code, "delivery_unknown");
   assert.equal((await deliveries()).length, 1);
 
   await writeConfig({ maxRequests: 1 });
-  assert.equal((await post({ ...testPayload, requestId: "request-http-rate-limit-123" })).status, 429);
+  assert.equal((await post({ ...testPayload })).status, 429);
   await writeConfig({ directory: path.join(testDir, "inexistente") });
-  assert.equal((await post({ ...testPayload, requestId: "request-http-storage-fail-123" })).status, 503);
+  assert.equal((await post({ ...testPayload })).status, 503);
   assert.equal((await deliveries()).length, 1);
 
   const html = await readFile(new URL("../../../dist/index.html", import.meta.url), "utf8");
   assert.match(html, /<button[^>]*type="button"[^>]*data-contact-submit[^>]*disabled/);
   assert.match(html, /<noscript>.*?activar JavaScript/s);
-  console.log("OK: HTTP, límites, origen, Unicode, opcionales, validación, honeypot, rate limit, idempotencia, SMTP simulado, almacenamiento y HTML sin JavaScript.");
+  console.log("OK: HTTP, límites, origen, validación, honeypot, frecuencia, SMTP simulado, almacenamiento y HTML sin JavaScript.");
   if (process.platform === "win32") console.log("Nota: permisos POSIX simulados solo en la carpeta temporal; no verifica ACL ni permisos Linux.");
 } finally {
   if (server && server.exitCode === null) {

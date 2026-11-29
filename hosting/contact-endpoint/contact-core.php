@@ -4,6 +4,15 @@ declare(strict_types=1);
 
 const CONTACT_MAX_BODY_BYTES = 16384;
 
+// La ubicación depende de la estructura del alojamiento, no del usuario SSH.
+function contactDefaultConfigPath(string $endpointDirectory): string
+{
+    if (basename(dirname($endpointDirectory)) === 'staging') {
+        return dirname($endpointDirectory, 2) . '/private/contact.config.php';
+    }
+    return dirname($endpointDirectory, 4) . '/danielmoras-form-private/private/contact.config.php';
+}
+
 function contactResult(int $status, string $code, array $extra = []): array
 {
     return ['status' => $status, 'body' => array_merge(['ok' => $code === 'sent', 'code' => $code], $extra)];
@@ -20,7 +29,7 @@ function contactLength(string $value): int
 
 function contactValidate(array $payload): array
 {
-    $limits = ['name' => 100, 'email' => 254, 'phone' => 40, 'company' => 120, 'category' => 64, 'message' => 2000, 'website' => 120, 'requestId' => 80];
+    $limits = ['name' => 100, 'email' => 254, 'phone' => 40, 'company' => 120, 'category' => 64, 'message' => 2000, 'website' => 120];
     $input = [];
     $errors = [];
     foreach ($limits as $field => $limit) {
@@ -28,7 +37,7 @@ function contactValidate(array $payload): array
         if (!is_string($value)) throw new InvalidArgumentException('type');
         $input[$field] = preg_replace('/^[\s\x{FEFF}]+|[\s\x{FEFF}]+$/u', '', $value) ?? throw new InvalidArgumentException('unicode');
         if (contactLength($input[$field]) > $limit) {
-            if (in_array($field, ['website', 'requestId'], true)) throw new InvalidArgumentException('length');
+            if ($field === 'website') throw new InvalidArgumentException('length');
             $errors[$field] = match ($field) {
                 'name' => 'El nombre no puede superar los 100 caracteres.',
                 'email' => 'Ingresá un email válido.',
@@ -49,65 +58,76 @@ function contactValidate(array $payload): array
         $pattern = $field === 'message' ? '/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u' : '/[\x00-\x1f\x7f]/u';
         if (preg_match($pattern, $input[$field])) $errors[$field] = 'Ingresá un texto válido.';
     }
-    if (!preg_match('/^[A-Za-z0-9-]{16,80}$/D', $input['requestId'])) throw new InvalidArgumentException('requestId');
     return [$input, $errors];
 }
 
-function contactDatabase(array $rate): PDO
+function contactRateLimit(string $ip, array $rate): bool
 {
     $directory = $rate['directory'] ?? '';
-    $salt = $rate['salt'] ?? '';
-    if (!is_string($directory) || !is_string($salt) || strlen($salt) < 32 || !is_dir($directory) || !is_writable($directory)) throw new RuntimeException('storage');
-    $realDirectory = realpath($directory);
-    $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-    if ($realDirectory === false || ($documentRoot !== false && ($realDirectory === $documentRoot || str_starts_with($realDirectory, $documentRoot . DIRECTORY_SEPARATOR)))) throw new RuntimeException('private storage');
-    $permissions = fileperms($realDirectory);
-    if ($permissions === false || ($permissions & 0077) !== 0) throw new RuntimeException('private permissions');
-    $databaseFile = $realDirectory . DIRECTORY_SEPARATOR . 'contact.sqlite';
-    if (is_link($databaseFile)) throw new RuntimeException('storage');
-    $previousUmask = umask(0077);
+    $key = $rate['key'] ?? '';
+    if (!filter_var($ip, FILTER_VALIDATE_IP) || !is_string($directory) || !is_string($key) || $key === '') throw new RuntimeException('storage');
+    $directory = realpath($directory);
+    $documentRootValue = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    $documentRoot = $documentRootValue !== '' ? realpath($documentRootValue) : false;
+    if ($directory === false || !is_dir($directory) || !is_writable($directory)
+        || ($documentRoot !== false && ($directory === $documentRoot || str_starts_with($directory, $documentRoot . DIRECTORY_SEPARATOR)))) throw new RuntimeException('storage');
+    $permissions = fileperms($directory);
+    if ($permissions === false || ($permissions & 0077) !== 0) throw new RuntimeException('storage');
+    $path = $directory . DIRECTORY_SEPARATOR . 'contact-rate-limit.json';
+    if (is_link($path)) throw new RuntimeException('storage');
+    $previous = umask(0077);
+    try { $file = fopen($path, 'c+b'); } finally { umask($previous); }
+    if ($file === false) throw new RuntimeException('storage');
     try {
-        $db = new PDO('sqlite:' . $databaseFile, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        if (!flock($file, LOCK_EX)) throw new RuntimeException('storage');
+        $contents = stream_get_contents($file, 1048577);
+        if ($contents === false || strlen($contents) > 1048576) throw new RuntimeException('storage');
+        $attempts = $contents === '' ? [] : json_decode($contents, true, 32, JSON_THROW_ON_ERROR);
+        if (!is_array($attempts)) throw new RuntimeException('storage');
+        $now = time();
+        $window = max(60, (int) ($rate['windowSeconds'] ?? 900));
+        $limit = max(1, (int) ($rate['maxRequests'] ?? 5));
+        $client = hash_hmac('sha256', $ip, $key);
+        foreach ($attempts as $id => $times) {
+            if (!is_array($times)) throw new RuntimeException('storage');
+            $attempts[$id] = array_values(array_filter($times, static fn ($t) => is_int($t) && $t > $now - $window && $t <= $now));
+            if (!$attempts[$id]) unset($attempts[$id]);
+        }
+        $allowed = count($attempts[$client] ?? []) < $limit;
+        if ($allowed) $attempts[$client][] = $now;
+        $encoded = json_encode($attempts, JSON_THROW_ON_ERROR);
+        if (!rewind($file) || !ftruncate($file, 0) || fwrite($file, $encoded) !== strlen($encoded) || !fflush($file)) throw new RuntimeException('storage');
+        return $allowed;
     } finally {
-        umask($previousUmask);
+        flock($file, LOCK_UN);
+        fclose($file);
     }
-    if (!chmod($databaseFile, 0600)) throw new RuntimeException('permissions');
-    $db->exec('PRAGMA busy_timeout = 5000');
-    $db->exec('CREATE TABLE IF NOT EXISTS attempts (client TEXT NOT NULL, created INTEGER NOT NULL)');
-    $db->exec('CREATE INDEX IF NOT EXISTS attempts_client_time ON attempts(client, created)');
-    $db->exec('CREATE TABLE IF NOT EXISTS requests (id TEXT PRIMARY KEY, payload TEXT NOT NULL, state TEXT NOT NULL, created INTEGER NOT NULL)');
-    return $db;
+}
+
+function contactSend(array $input, array $smtp, array $config): void
+{
+    $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+    $mail->isSMTP();
+    $mail->Host = $smtp['host'];
+    $mail->Port = (int) ($smtp['port'] ?? 465);
+    $mail->SMTPAuth = true;
+    $mail->Username = $smtp['username'];
+    $mail->Password = $smtp['password'];
+    $mail->SMTPSecure = $smtp['encryption'] === 'tls' ? \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS : \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
+    $mail->CharSet = \PHPMailer\PHPMailer\PHPMailer::CHARSET_UTF8;
+    $mail->isHTML(false);
+    $mail->setFrom($config['fromEmail'], $config['fromName'] ?? 'Daniel Moras');
+    $mail->addAddress($config['recipientEmail']);
+    $mail->addCC($config['ccEmail']);
+    $mail->addReplyTo($input['email']);
+    $mail->Subject = 'Nueva consulta web — Daniel Moras';
+    $mail->Body = "Nombre: {$input['name']}\nEmail: {$input['email']}\nTeléfono: {$input['phone']}\nEmpresa: {$input['company']}\nRubro: {$input['category']}\n\nConsulta:\n{$input['message']}";
+    $mail->send();
 }
 
 function contactHandle(array $payload, string $ip, array $rate, callable $send): array
 {
-    if (filter_var($ip, FILTER_VALIDATE_IP) === false) throw new RuntimeException('client');
-    $db = contactDatabase($rate);
-    $salt = $rate['salt'];
-    $now = time();
-    $window = max(60, (int) ($rate['windowSeconds'] ?? 900));
-    $maxRequests = max(1, (int) ($rate['maxRequests'] ?? 5));
-    $client = hash_hmac('sha256', $ip, $salt);
-    // Persistir el intento antes de procesar o enviar; un error bloquea el envío.
-    $db->exec('BEGIN IMMEDIATE');
-    try {
-        $cleanup = $db->prepare('DELETE FROM attempts WHERE created < ?');
-        $cleanup->execute([$now - $window]);
-        $count = $db->prepare('SELECT COUNT(*) FROM attempts WHERE client = ? AND created >= ?');
-        $count->execute([$client, $now - $window]);
-        $limited = (int) $count->fetchColumn() >= $maxRequests;
-        $count->closeCursor();
-        if (!$limited) {
-            $attempt = $db->prepare('INSERT INTO attempts(client, created) VALUES (?, ?)');
-            $attempt->execute([$client, $now]);
-        }
-        $db->exec('COMMIT');
-    } catch (Throwable $error) {
-        $db->exec('ROLLBACK');
-        throw $error;
-    }
-    if ($limited) return contactResult(429, 'rate_limited');
-
+    if (!contactRateLimit($ip, $rate)) return contactResult(429, 'rate_limited');
     try {
         [$input, $errors] = contactValidate($payload);
     } catch (InvalidArgumentException $error) {
@@ -115,35 +135,9 @@ function contactHandle(array $payload, string $ip, array $rate, callable $send):
     }
     if ($input['website'] !== '') return contactResult(400, 'invalid_request');
     if ($errors !== []) return contactResult(422, 'validation', ['errors' => $errors]);
-
-    $requestId = hash_hmac('sha256', $input['requestId'], $salt);
-    unset($input['requestId'], $input['website']);
-    $payloadHash = hash_hmac('sha256', json_encode($input, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE), $salt);
-    $db->exec('BEGIN IMMEDIATE');
-    try {
-        $find = $db->prepare('SELECT payload, state FROM requests WHERE id = ?');
-        $find->execute([$requestId]);
-        $existing = $find->fetch(PDO::FETCH_ASSOC);
-        $find->closeCursor();
-        if ($existing) {
-            $db->exec('COMMIT');
-            if (!hash_equals($existing['payload'], $payloadHash)) return contactResult(409, 'request_conflict');
-            return $existing['state'] === 'sent' ? contactResult(200, 'sent', ['duplicate' => true]) : contactResult(409, 'delivery_unknown');
-        }
-        $insert = $db->prepare('INSERT INTO requests(id, payload, state, created) VALUES (?, ?, ?, ?)');
-        $insert->execute([$requestId, $payloadHash, 'pending', $now]);
-        $db->exec('COMMIT');
-    } catch (Throwable $error) {
-        $db->exec('ROLLBACK');
-        throw $error;
-    }
-
-    // Si SMTP falla o el proceso termina, pending queda sin reenvío automático.
+    unset($input['website']);
     try {
         $send($input);
-        $update = $db->prepare("UPDATE requests SET state = 'sent' WHERE id = ? AND state = 'pending'");
-        $update->execute([$requestId]);
-        if ($update->rowCount() !== 1) throw new RuntimeException('storage');
         return contactResult(200, 'sent');
     } catch (Throwable $error) {
         error_log('Contact endpoint: delivery outcome uncertain.');

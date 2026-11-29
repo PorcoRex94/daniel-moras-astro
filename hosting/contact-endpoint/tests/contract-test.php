@@ -8,7 +8,6 @@ if ($raw === false) throw new RuntimeException('No se pudo leer la entrada de pr
 $cases = json_decode($raw, true, 32, JSON_THROW_ON_ERROR);
 $results = [];
 foreach ($cases as $payload) {
-    $payload['requestId'] = 'request-contract-test-123456';
     [, $errors] = contactValidate($payload);
     $results[] = $errors;
 }

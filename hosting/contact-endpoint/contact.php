@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use PHPMailer\PHPMailer\PHPMailer;
-
 // Nunca devolver advertencias, rutas o detalles internos en la respuesta HTTP.
 ini_set('display_errors', '0');
 
@@ -40,7 +38,7 @@ try {
 }
 if (!is_array($payload) || array_is_list($payload)) respond(400, ['ok' => false, 'code' => 'invalid_request']);
 
-$configPath = getenv('DANIEL_MORAS_CONTACT_CONFIG') ?: dirname(__DIR__, 2) . '/private/contact.config.php';
+$configPath = getenv('DANIEL_MORAS_CONTACT_CONFIG') ?: contactDefaultConfigPath(__DIR__);
 try {
     if (!is_file($configPath) || !is_readable($configPath)) throw new RuntimeException('config');
     $config = require $configPath;
@@ -51,35 +49,27 @@ try {
     }
     $smtp = $config['smtp'] ?? [];
     $rate = $config['rateLimit'] ?? [];
-    $autoloadPath = dirname(__DIR__, 2) . '/private/contact-deps/vendor/autoload.php';
+    $autoloadPath = $config['autoloadPath'] ?? dirname(__DIR__, 2) . '/private/contact-deps/vendor/autoload.php';
+    $autoloadRealPath = is_string($autoloadPath) ? realpath($autoloadPath) : false;
+    $documentRootValue = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    $documentRoot = $documentRootValue !== '' ? realpath($documentRootValue) : false;
     if (!filter_var($config['recipientEmail'] ?? '', FILTER_VALIDATE_EMAIL)
+        || !filter_var($config['ccEmail'] ?? '', FILTER_VALIDATE_EMAIL)
         || !filter_var($config['fromEmail'] ?? '', FILTER_VALIDATE_EMAIL)
         || empty($smtp['host']) || empty($smtp['username']) || empty($smtp['password'])
         || !in_array($smtp['encryption'] ?? '', ['ssl', 'tls'], true)
-        || !is_file($autoloadPath)) throw new RuntimeException('config');
-    require_once $autoloadPath;
+        || $autoloadRealPath === false || !is_file($autoloadRealPath)
+        || ($documentRoot !== false && ($autoloadRealPath === $documentRoot || str_starts_with($autoloadRealPath, $documentRoot . DIRECTORY_SEPARATOR)))) throw new RuntimeException('config');
+    require_once $autoloadRealPath;
+    // Usar la contraseña privada como clave HMAC, sin guardar IP ni contraseña.
+    $rate['key'] = $smtp['password'];
 
     $response = contactHandle(
         $payload,
         $_SERVER['REMOTE_ADDR'] ?? '',
         $rate,
         static function (array $input) use ($smtp, $config): void {
-            $mail = new PHPMailer(true);
-            $mail->isSMTP();
-            $mail->Host = $smtp['host'];
-            $mail->Port = (int) ($smtp['port'] ?? 465);
-            $mail->SMTPAuth = true;
-            $mail->Username = $smtp['username'];
-            $mail->Password = $smtp['password'];
-            $mail->SMTPSecure = $smtp['encryption'] === 'tls' ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-            $mail->CharSet = PHPMailer::CHARSET_UTF8;
-            $mail->isHTML(false);
-            $mail->setFrom($config['fromEmail'], $config['fromName'] ?? 'Daniel Moras');
-            $mail->addAddress($config['recipientEmail']);
-            $mail->addReplyTo($input['email']);
-            $mail->Subject = 'Nueva consulta web — Daniel Moras';
-            $mail->Body = "Nombre: {$input['name']}\nEmail: {$input['email']}\nTeléfono: {$input['phone']}\nEmpresa: {$input['company']}\nRubro: {$input['category']}\n\nConsulta:\n{$input['message']}";
-            $mail->send();
+            contactSend($input, $smtp, $config);
         }
     );
     respond($response['status'], $response['body']);

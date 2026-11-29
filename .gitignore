@@ -15,11 +15,23 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
+.rnd
 
 # Configuración privada del endpoint PHP de contacto.
 hosting/contact-endpoint/contact.config.php
 hosting/contact-endpoint/vendor/
+
+# Respaldo local anterior del formulario: no versionar ni publicar.
+/respaldo-formulario-20261128/
+
+# Ayudantes de migración de una sola vez con datos propios del alojamiento.
+/hosting/contact-endpoint/completar-smtp.remote.sh
+/hosting/contact-endpoint/crear-config-privada.ps1
+/hosting/contact-endpoint/ingresar-smtp.ps1
+/hosting/contact-endpoint/sincronizar-staging.ps1
+/hosting/contact-endpoint/sync-staging.remote.sh
 
 # macOS-specific files
 .DS_Store
