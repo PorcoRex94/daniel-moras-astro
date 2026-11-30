@@ -552,7 +552,7 @@ export const equiposComunicacionVisual = [
   family: "impresion-flexible",
   subgroup: "solvente-alta-produccion",
   shortDescription: "Impresora solvente rollo a rollo de 3,25 metros con hasta 4 cabezales Konica Minolta KM9888H, orientada a producción semi industrial.",
-  longDescription: "La Allwin C9888H es una impresora solvente rollo a rollo de gran formato orientada a producción semi industrial para comunicación visual. Puede configurarse con hasta 4 cabezales Konica Minolta KM9888H y alcanzar velocidades de hasta 180 m²/h, con un ancho máximo de impresión de 3,25 metros según la ficha técnica disponible. La página comercial de ISD indica 3,20 m; confirmar la medida de la configuración ofrecida. Está diseñada para trabajar sobre lonas, vinilos, papeles y otros materiales flexibles en rollo, por lo que puede evaluarse en empresas gráficas que producen cartelería, publicidad exterior y piezas de gran formato en volúmenes medios o altos. Su sistema de alimentación optimizado, el secado infrarrojo con inyección de aire y el suministro de tinta por presión negativa están orientados a sostener una operación continua y estable en jornadas prolongadas.",
+  longDescription: "La Allwin C9888H es una impresora solvente rollo a rollo de gran formato orientada a producción semi industrial para comunicación visual. Puede configurarse con hasta 4 cabezales Konica Minolta KM9888H y alcanzar velocidades de hasta 180 m²/h, con un ancho máximo de impresión de 3,25 metros según la ficha específica de ISD. Está diseñada para trabajar sobre lonas, vinilos, papeles y otros materiales flexibles en rollo, por lo que puede evaluarse en empresas gráficas que producen cartelería, publicidad exterior y piezas de gran formato en volúmenes medios o altos. Su sistema de alimentación optimizado, el secado infrarrojo con inyección de aire y el suministro de tinta por presión negativa están orientados a sostener una operación continua y estable en jornadas prolongadas.",
   metaDescription: "Impresora solvente Allwin C9888H de 3,25 m con hasta 4 cabezales KM9888H y velocidad de hasta 180 m²/h.",
   image: `${imageBase}/allwin-c9888h-plotter-solvente.webp`,
   video: "https://www.youtube.com/embed/wFlCmKBE0Y8",
@@ -598,7 +598,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Ancho de impresión de 3,25 metros",
-  text: "La ficha técnica indica 3,25 m y la página de ISD 3,20 m; confirmar la configuración ofrecida.",
+  text: "La ficha específica de ISD indica un ancho máximo de impresión de 3,25 metros.",
   },
   {
   title: "Gota variable de 5, 10 y 15 pl",
