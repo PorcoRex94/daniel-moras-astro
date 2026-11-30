@@ -16,7 +16,7 @@ La columna de destino indica rutas locales del sitio. «Parcial» identifica ser
 | Allwin HB1800 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-hb1800-uv/) | Existente: [HB1800 UV](/equipos/allwin-hb1800-uv) |
 | Allwin HB2200 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-hb2200-uv/) | Existente: [HB2200 UV](/equipos/allwin-hb2200-uv) |
 | Allwin HB3200 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-hb3200-uv/) | Existente: [HB3200 UV](/equipos/allwin-hb3200-uv) |
-| Allwin HB5300 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-hb5300-uv/) | Pendiente: ISD menciona anchos de 5,30 y 5,20 m; confirmar especificación. |
+| Allwin HB5300 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-hb5300-uv/) | Nueva: [HB5300 UV](/equipos/allwin-hb5300-uv). La ficha advierte que ISD indica 5,30 m y su PDF 5,20 m de impresión; confirmar la medida. |
 | Allwin HB6600 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-hb6600-uv/) | Nueva: [HB6600 UV](/equipos/allwin-hb6600-uv) |
 | Allwin C3200 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-c3200-uv/) | Existentes: [C3200 UV](/equipos/allwin-c3200-uv), [C3200 UV Pro](/equipos/allwin-c3200-uv-pro) |
 | Allwin EP1600 UV | Comunicación visual | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep1600-uv/) | Existente: [EP1600 UV](/equipos/allwin-ep1600-uv) |
@@ -38,30 +38,39 @@ La columna de destino indica rutas locales del sitio. «Parcial» identifica ser
 | Allwin EP2000 textil | Textil | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep2000-textil/) | Existente: [EP2000](/equipos/allwin-ep2000) |
 | Allwin EP3200 textil | Textil | [ISD](https://isdsa.com.ar/equipos/allwin-serie-ep3200-textil/) | Existente: [EP3200](/equipos/allwin-ep3200) |
 | Allwin DTF6002 | Textil | [ISD](https://isdsa.com.ar/equipos/allwin-dtf6002/) | Existente: [DTF6002](/equipos/allwin-dtf6002) |
-| Flora Serie F | Textil | [ISD](https://isdsa.com.ar/equipos/flora-serie-f/) | F1, F2 y F4S pendientes de comprobar imágenes y documentación por modelo. |
-| Flora Serie TX | Textil | [ISD](https://isdsa.com.ar/equipos/flora-serie-tx/) | Parcial: [TX2000EP](/equipos/flora-tx2000ep); TX2600EP y TX3200EP pendientes de recursos verificables. |
+| Flora Serie F | Textil | [ISD](https://isdsa.com.ar/equipos/flora-serie-f/) | Nuevas: [F1](/equipos/flora-f1), [F2](/equipos/flora-f2) y [F4S](/equipos/flora-f4s), con catálogo compartido de la serie. |
+| Flora Serie TX | Textil | [ISD](https://isdsa.com.ar/equipos/flora-serie-tx/) | Existente: [TX2000EP](/equipos/flora-tx2000ep). Nuevas: [TX2600EP](/equipos/flora-tx2600ep) y [TX3200EP](/equipos/flora-tx3200ep); sin PDF específico disponible en ISD. |
 | Flora Serie X | Textil | [ISD](https://isdsa.com.ar/equipos/flora-serie-x/) | Existentes: [X3](/equipos/flora-x3), [X5](/equipos/flora-x5), [X7](/equipos/flora-x7) |
 | Flora DTGS1950-3M | Textil | [ISD](https://isdsa.com.ar/equipos/flora-termofijado/) | Nueva: [DTGS1950-3M](/equipos/flora-dtgs1950-3m) |
 | Saga FC6290 | Textil / Comunicación visual | [ISD](https://isdsa.com.ar/equipos/saga-fc6290/) | Nueva: [FC6290](/equipos/saga-fc6290), enlazada desde ambos rubros. |
-| Flora Serie Rhino | Packaging | [ISD](https://isdsa.com.ar/equipos/flora-serie-rhino/) | Rhino 2500, 1600-A y 1600-U pendientes de verificar las fotografías por modelo. |
+| Flora Serie Rhino | Packaging | [ISD](https://isdsa.com.ar/equipos/flora-serie-rhino/) | Nuevas: [Rhino 2500](/equipos/flora-rhino-2500), [1600-A](/equipos/flora-rhino-1600-a) y [1600-U](/equipos/flora-rhino-1600-u). Las tres señalan que la fotografía corresponde a una Rhino 1600 de referencia. |
 | Flora C25 Pro+ | Packaging | [ISD](https://isdsa.com.ar/equipos/flora-c25-pro-plus/) | Posible equivalencia con [C25h Pro](/equipos/flora-c25h-pro); confirmar identidad antes de duplicar. |
 | Flora ROC 880 | Packaging | [ISD](https://isdsa.com.ar/equipos/flora-roc-880/) | Nueva: [ROC 880](/equipos/flora-roc-880) |
 | Flora FP1350 | Packaging | [ISD](https://isdsa.com.ar/equipos/flora-fp1350/) | Existente: [FP1350](/equipos/flora-fp1350), actualmente listada en Etiquetas. |
 | Saga ASF420 | Packaging / Comunicación visual | [ISD](https://isdsa.com.ar/equipos/saga-asf420/) | Existente: [SG-ASF420](/equipos/saga-sg-asf420) |
-| Flora Serie J | Etiquetas | [ISD](https://isdsa.com.ar/equipos/flora-serie-j/) | Parcial: [J-230E](/equipos/flora-j-230e), [J-350GT](/equipos/flora-j350gt), [Orca 350](/equipos/flora-orca350); J-350 Ultra pendiente de fotografía verificable. |
-| Flora Phenix | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-phenix/) | Existentes: [330](/equipos/flora-phenix330), [440E](/equipos/flora-phenix440-e) y [440](/equipos/flora-phenix440); 440 Ultra pendiente de evaluación. La imagen y el PDF de la 330 se verificaron en ISD el 29-11-2026. |
-| Flora Swift | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-swift/) | Parcial: [Swift440](/equipos/flora-swift440); 440i, 440s, 440 Ultra y 660 Ultra pendientes de fotografía verificable. |
+| Flora Serie J | Etiquetas | [ISD](https://isdsa.com.ar/equipos/flora-serie-j/) | Existentes: [J-230E](/equipos/flora-j-230e), [J-350GT](/equipos/flora-j350gt) y [Orca 350](/equipos/flora-orca350). Nueva: [J-350 Ultra](/equipos/flora-j350-ultra), con imagen de J-350GT identificada como referencia. |
+| Flora Phenix | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-phenix/) | Existentes: [330](/equipos/flora-phenix330), [440E](/equipos/flora-phenix440-e) y [440](/equipos/flora-phenix440). Nueva: [440 Ultra](/equipos/flora-phenix440-ultra), con imagen de 440E referencial y sin PDF específico verificado. Todas imprimen a cuatro colores en ambas caras. |
+| Flora Swift | Editorial | [ISD](https://isdsa.com.ar/equipos/flora-serie-swift/) | Existente: [Swift440](/equipos/flora-swift440). Nuevas: [440i](/equipos/flora-swift440i), [440s](/equipos/flora-swift440s), [440 Ultra](/equipos/flora-swift440-ultra) y [660 Ultra](/equipos/flora-swift660-ultra), con imágenes referenciales y catálogo compartido. La serie es monocromática. |
 
 ## Diferencias para revisión
 
 - La ficha actual de Phenix440 declara hasta 100 m/min; la serie en ISD indica hasta 120 m/min. No se reemplazó el dato existente sin reconciliar las fuentes y los modos de impresión.
-- TX2000EP declara hasta 620 m²/h en Daniel Moras y 640 m²/h en el resumen actual de ISD. Confirmar configuración y modo antes de actualizar.
-- C9888H figura con ancho de impresión de 3,25 m en la ficha existente y 3,20 m en la serie de ISD; confirmar si la diferencia corresponde a material frente a impresión.
+- TX2000EP: la ficha técnica incluida, fechada en 2022, indica hasta 620 m²/h con ocho cabezales; el resumen de ISD menciona 640 m²/h. La ficha local expone ambas cifras y solicita confirmar configuración y modo.
+- C9888H: el PDF específico de 2025 indica 3,25 m de ancho máximo de impresión y la página de ISD indica 3,20 m. La ficha local informa ambas fuentes; confirmar la configuración ofrecida.
+- TX2600EP y TX3200EP: no se encontró un PDF específico de ISD que confirme la productividad de cada configuración. Se eliminó la cifra genérica de 620 m²/h de ambas fichas. Un [catálogo comercial Flora para TX2600EP](https://floraendustriyel.com/tema/genel/uploads/katalog/dosya/MOB%C4%B0L-KATALOG.pdf) indica hasta 900 m²/h con ocho cabezales; confirmar configuración, velocidad y ancho de material e impresión con ISD.
 - X5 se describe como impresión directa, pero el registro existente está agrupado bajo sublimación; revisar la clasificación con las otras fichas de la serie.
 - FP1350 aparece en Packaging en ISD y actualmente en Etiquetas en Daniel Moras; su ficha existente menciona ambas aplicaciones. La ubicación por rubro no se alteró en esta revisión.
 - Algunas imágenes de ISD se repiten entre variantes o parecen ilustraciones y no permiten verificar inequívocamente el modelo. Los modelos afectados no se publicaron automáticamente. El archivo de J-350 Ultra muestra una marca diferente, por lo que requiere confirmación.
 
-Se identificaron 28 entradas con correspondencia existente, cinco series con faltantes confirmados, cinco entradas pendientes de identidad o documentación y siete entradas con incorporaciones: 45 entradas de ISD en total, no 45 equipos únicos. La correspondencia de una serie no garantiza que se hayan cotejado todas sus configuraciones o que la información de cada ficha existente esté actualizada.
+La comparación original abarcó 45 entradas de ISD, no 45 equipos únicos. La incorporación posterior agrega 15 fichas de modelos presentes en esas series. La correspondencia de una serie no garantiza que se hayan cotejado todas sus configuraciones o que la información de cada ficha existente esté actualizada.
+
+### Recursos y videos verificados el 29-11-2026
+
+Las imágenes y los PDF incorporados usan nombres propios con el prefijo `daniel-moras`. Los nombres antiguos se conservan como archivos de compatibilidad para no romper enlaces ya publicados. Los PDF de las series F, Rhino, J y Editorial contienen varias máquinas y se identifican como catálogos compartidos, no como fichas exclusivas.
+
+La imagen que ISD asigna a J-350 Ultra muestra otra marca; se usa una imagen de J-350GT claramente identificada como referencial. Para Phenix 440 Ultra se usa una imagen referencial de Phenix 440E y no se adjunta como específica la documentación de Phenix 440/440E. En Rhino y Swift se identifica la imagen de familia cuando no es posible verificar la variante exacta. La página y el PDF de HB5300 UV discrepan en el ancho de impresión (5,30 m frente a 5,20 m), por lo que se comunica la diferencia para confirmación comercial.
+
+Los videos incluidos proceden de los enlaces audiovisuales de las fichas oficiales de ISD. Cuando la fuente presenta un video de serie y no acredita que muestre cada variante, la ficha lo identifica explícitamente como referencia de la serie.
 
 ## Ampliación: Golden Laser y otras omisiones documentales
 
@@ -86,12 +95,8 @@ Los anchos máximos de banda de cada pareja son 350 y 520 mm. Los seis tienen fi
 | Flora JV-350 | Etiquetas | [Folleto ISD](https://areadeimpresion.com.ar/pdf/Flora%20-%20Golden.pdf) | Sin ficha por nombre; sistema de acabados, posible solapamiento funcional con Orca 350. | Confirmar vigencia e identidad comercial; incorporar solo tras contraste. |
 | Flora J-350Pro | Etiquetas | [Folleto ISD](https://areadeimpresion.com.ar/pdf/Flora%20-%20Golden.pdf) | Sin ficha por nombre; revisar relación con J-350GT y Orca 350, sin asumir equivalencia. | Confirmar vigencia, denominación y configuración; mantener pendiente. |
 | Flora J-350Pro+ | Etiquetas | [Folleto ISD](https://areadeimpresion.com.ar/pdf/Flora%20-%20Golden.pdf) | Sin ficha por nombre; el folleto la distingue de J-350Pro. | Confirmar vigencia y relación con Orca 350 antes de incorporar. |
-| DIJI PW-1 | Packaging | [Catálogo ISD de 2024](https://isdsa.com.ar/wp-content/uploads/2024/10/DIJI-PW-Catalogo-Impresoras-Digitales-Single-Pass-HP-A3-web.pdf) | Sin ficha por nombre; revisar equivalencia con líneas DIJI existentes. | Confirmar vigencia y modelo; mantener pendiente. |
-| DIJI PW-2 | Packaging | [Catálogo ISD de 2024](https://isdsa.com.ar/wp-content/uploads/2024/10/DIJI-PW-Catalogo-Impresoras-Digitales-Single-Pass-HP-A3-web.pdf) | Sin ficha por nombre; el catálogo lo diferencia por configuración y ancho. | Confirmar vigencia y modelo; mantener pendiente. |
-| DIJI PW-3 | Packaging | [Catálogo ISD de 2024](https://isdsa.com.ar/wp-content/uploads/2024/10/DIJI-PW-Catalogo-Impresoras-Digitales-Single-Pass-HP-A3-web.pdf) | Sin ficha por nombre; el catálogo lo diferencia por configuración y ancho. | Confirmar vigencia y modelo; mantener pendiente. |
-| DIJI PW-4 | Packaging | [Catálogo ISD de 2024](https://isdsa.com.ar/wp-content/uploads/2024/10/DIJI-PW-Catalogo-Impresoras-Digitales-Single-Pass-HP-A3-web.pdf) | Sin ficha por nombre; el catálogo lo diferencia por configuración y ancho. | Confirmar vigencia y modelo; mantener pendiente. |
-| DIJI PW-5 | Packaging | [Catálogo ISD de 2024](https://isdsa.com.ar/wp-content/uploads/2024/10/DIJI-PW-Catalogo-Impresoras-Digitales-Single-Pass-HP-A3-web.pdf) | Sin ficha por nombre; el catálogo lo diferencia por configuración y ancho. | Confirmar vigencia y modelo; mantener pendiente. |
-| DIJI PW-6 | Packaging | [Catálogo ISD de 2024](https://isdsa.com.ar/wp-content/uploads/2024/10/DIJI-PW-Catalogo-Impresoras-Digitales-Single-Pass-HP-A3-web.pdf) | Sin ficha por nombre; el catálogo lo diferencia por configuración y ancho. | Confirmar vigencia y modelo; mantener pendiente. |
 | Flora Peacock 440 | Editorial | [Noticia ISD, China Print 2025](https://isdsa.com.ar/tecnologia-que-transforma/) | Sin ficha por nombre; no se estableció equivalencia con Phenix. | Confirmar comercialización actual y datos de la versión; una feria no la acredita. |
 | Flora Peacock 440 Ultra | Editorial | [Noticia ISD, China Print 2025](https://isdsa.com.ar/tecnologia-que-transforma/) | Sin ficha por nombre; ISD la presenta como variante Ultra. | Confirmar comercialización actual e identidad; mantener pendiente. |
 | Gweike, modelos sin identificar | A determinar | [Home ISD indexada](https://isdsa.com.ar/) | Marca no identificada en la colección; un logo no identifica equipos. | Obtener modelos, fichas y confirmación de vigencia antes de evaluar. |
+
+**DIJI:** el usuario aclaró posteriormente que las PW-1 a PW-6 no deben incorporarse, por lo que se retiraron del catálogo local. Se conserva la DJ-E1601, con fotografía y PDF recuperados del respaldo anterior; la información técnica procede de los folletos comerciales de 2024 y debe contrastarse al cotizar. El PDF original conserva los datos históricos de contacto de ISD. El folleto de DJ-E1601 presenta una diferencia en la resolución de seis pasadas entre sus páginas; se publica la velocidad, sin atribuir una resolución dudosa.

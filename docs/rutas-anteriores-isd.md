@@ -6,7 +6,11 @@ La Flora Phenix 330 figuraba en el sitio anterior y está ofrecida en la [serie 
 
 La [serie Allwin EP1600](https://isdsa.com.ar/equipos/allwin-serie-ep1600/) y la [serie Saga ASC](https://isdsa.com.ar/equipos/saga-serie-asc/) también figuran en el índice actual de ISD. Se crearon fichas de familia con imágenes de referencia identificadas y se prepararon tres redirecciones antiguas hacia ellas, sin sustituir las fichas de modelos individuales.
 
-## Las 47 rutas que siguen sin destino exacto
+## Estado publicado y reglas adicionales preparadas
+
+El sitio publicado mantiene 47 rutas sin destino exacto. Localmente se prepararon dos reglas para las rutas de DJ-E1601. Quedarían 45 rutas sin destino exacto cuando estas reglas se instalen; todavía no se publicaron. El usuario aclaró que los equipos DIJI PW no deben incorporarse, por lo que esas rutas no se redirigen a fichas de modelos no ofrecidos.
+
+## Las 47 rutas del diagnóstico publicado
 
 Los números son direcciones, no modelos únicos: una misma ficha podía aparecer en varios rubros. El listado preciso se obtiene con `npm run build:hostinger:redirects`.
 

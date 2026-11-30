@@ -75,3 +75,5 @@ RewriteRule ^insumos/allwin-for-roland-ecosolmax/12/?$ /insumos/allwin-for-rolan
 RewriteRule ^insumos/allwin-es2-500ml/13/?$ /insumos/allwin-es2-500ml [R=301,L,NE]
 RewriteRule ^insumos/allwin-es2-1l/14/?$ /insumos/allwin-es2 [R=301,L,NE]
 RewriteRule ^insumos/allwin-ds-hd/15/?$ /insumos/allwin-ds-hd [R=301,L,NE]
+RewriteRule ^textil/dj-e1601/21/?$ /equipos/diji-dj-e1601 [R=301,L,NE]
+RewriteRule ^comunicacionVisual/dj-e1601/42/?$ /equipos/diji-dj-e1601 [R=301,L,NE]

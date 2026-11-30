@@ -1,4 +1,6 @@
+import { dijiDjE1601 } from "./equiposDijiConfirmados.js";
 import { allwinSerieEp1600, sagaSerieAsc } from "./familiasRecuperadas.js";
+import { nuevaComunicacionVisual } from "./modelosOficiales2026.js";
 
 const imageBase = "/images/equipos/comunicacion-visual";
 const pdfBase = "/pdfs/equipos";
@@ -12,9 +14,9 @@ export const sagaFc6290 = {
   shortDescription: "Mesa de corte con alimentación en rollo y cámara CCD para transferencias, vinilos y materiales gráficos.",
   longDescription: "La Saga FC6290 es una mesa de corte con alimentación desde rollo para trabajos gráficos y transferencias textiles. Su cámara CCD permite reconocer marcas y códigos QR para el corte de contornos. Puede evaluarse para procesos de personalización, gráfica y terminación que utilicen materiales compatibles.",
   metaDescription: "Saga FC6290: mesa de corte con alimentación en rollo, cámara CCD y área de corte de 640 × 880 mm.",
-  image: `${imageBase}/saga-fc6290-isd.webp`,
+  image: `${imageBase}/daniel-moras-saga-fc6290.webp`,
   video: null,
-  pdf: `${pdfBase}/ISD-Saga-FC6290.pdf`,
+  pdf: `${pdfBase}/daniel-moras-saga-fc6290.pdf`,
   pageReady: true,
   featured: false,
   applications: [
@@ -33,6 +35,8 @@ export const sagaFc6290 = {
 };
 
 export const equiposComunicacionVisual = [
+  { ...dijiDjE1601, family: "impresion-flexible", subgroup: "ecosolvente-solvente" },
+  ...nuevaComunicacionVisual,
   { ...allwinSerieEp1600, family: "impresion-flexible", subgroup: "ecosolvente-solvente" },
   { ...sagaSerieAsc, family: "plotters-trimmers", subgroup: "plotters-corte" },
   sagaFc6290,
@@ -44,7 +48,7 @@ export const equiposComunicacionVisual = [
     shortDescription: `Impresora UV LED rollo a rollo de ${model.width} para gráfica doble faz.`,
     longDescription: `La ${model.name} es una impresora UV LED de la serie AW, orientada a la producción de gráfica en rollo con impresión doble faz. Su ancho de ${model.width} permite evaluarla para trabajos de exhibición y señalización sobre materiales flexibles compatibles.`,
     metaDescription: `${model.name}: impresión UV LED doble faz en rollo de ${model.width}.`,
-    image: `${imageBase}/${model.id}-isd.webp`, video: "https://www.youtube.com/embed/K9vtNXJZ-ao", pdf: `${pdfBase}/ISD-${model.id}.pdf`, pageReady: true, featured: false,
+    image: `${imageBase}/daniel-moras-${model.id}.webp`, video: "https://www.youtube.com/embed/K9vtNXJZ-ao", pdf: `${pdfBase}/daniel-moras-${model.id}.pdf`, pageReady: true, featured: false,
     applications: [
       { title: "Gráfica doble faz", text: "Producción de piezas impresas por ambas caras sobre materiales flexibles compatibles." },
       { title: "Señalización y exhibición", text: "Trabajos en lona, vinilo y películas compatibles con impresión UV." },
@@ -64,7 +68,7 @@ export const equiposComunicacionVisual = [
     shortDescription: "Impresora UV híbrida de 6,60 m para materiales rígidos y flexibles.",
     longDescription: "La Allwin HB6600 UV combina impresión sobre materiales rígidos y flexibles con curado UV LED. Su ancho declarado de 6,60 m y la posibilidad de alimentar dos rollos permiten evaluarla para producción gráfica de gran formato. La configuración de cabezales y colores se define según las necesidades del trabajo.",
     metaDescription: "Allwin HB6600 UV: impresora híbrida UV LED de 6,60 m para producción gráfica de gran formato.",
-    image: `${imageBase}/allwin-hb6600-isd.webp`, video: null, pdf: `${pdfBase}/ISD-Allwin-HB6600-UV.pdf`, pageReady: true, featured: false,
+    image: `${imageBase}/daniel-moras-allwin-hb6600.webp`, video: null, pdf: `${pdfBase}/daniel-moras-allwin-hb6600-uv.pdf`, pageReady: true, featured: false,
     applications: [
       { title: "Gráfica de gran formato", text: "Producción sobre soportes rígidos y materiales flexibles compatibles." },
       { title: "Producción en rollo", text: "Permite trabajar con dos rollos de 1,52 m simultáneamente según la configuración." },
@@ -84,7 +88,7 @@ export const equiposComunicacionVisual = [
     shortDescription: "Impresora UV LED rollo a rollo de 5,30 m para gráfica flexible de gran formato.",
     longDescription: "La Allwin E5300 UV es una impresora rollo a rollo destinada a materiales flexibles de gran formato. Emplea curado UV LED y puede configurarse con cabezales Konica Minolta para producción de gráfica comercial sobre sustratos compatibles.",
     metaDescription: "Allwin E5300 UV: impresión rollo a rollo de 5,30 m con curado UV LED.",
-    image: `${imageBase}/allwin-e5300-isd.webp`, video: null, pdf: null, pageReady: true, featured: false,
+    image: `${imageBase}/daniel-moras-allwin-e5300.webp`, video: null, pdf: null, pageReady: true, featured: false,
     applications: [
       { title: "Gráfica en rollo", text: "Impresión de lonas, vinilos y películas flexibles compatibles." },
       { title: "Comunicación de gran formato", text: "Producción de piezas gráficas para señalización y exhibición." },
@@ -104,7 +108,7 @@ export const equiposComunicacionVisual = [
     shortDescription: "Impresora híbrida UV LED de 3,30 m para soportes rígidos y flexibles.",
     longDescription: "La Flora XTRA3300H Plus es una impresora híbrida UV LED para producción gráfica sobre materiales rígidos y flexibles. Su ancho de 3,30 m y sus alternativas de cabezales y tintas permiten evaluar distintas configuraciones para señalización, exhibición y trabajos industriales.",
     metaDescription: "Flora XTRA3300H Plus: impresora híbrida UV LED de 3,30 m para soportes rígidos y flexibles.",
-    image: `${imageBase}/flora-xtra3300h-plus-isd.webp`, video: "https://www.youtube.com/embed/tZd1ge0v6m0", pdf: `${pdfBase}/ISD-Flora-XTRA3300H-Plus.pdf`, pageReady: true, featured: false,
+    image: `${imageBase}/daniel-moras-flora-xtra3300h-plus.webp`, video: "https://www.youtube.com/embed/tZd1ge0v6m0", pdf: `${pdfBase}/daniel-moras-flora-xtra3300h-plus.pdf`, pageReady: true, featured: false,
     applications: [
       { title: "Gráfica sobre rígidos", text: "Producción de piezas de exhibición y señalización sobre placas compatibles." },
       { title: "Materiales flexibles", text: "Impresión de gráfica en rollo sobre sustratos compatibles." },
@@ -548,7 +552,7 @@ export const equiposComunicacionVisual = [
   family: "impresion-flexible",
   subgroup: "solvente-alta-produccion",
   shortDescription: "Impresora solvente rollo a rollo de 3,25 metros con hasta 4 cabezales Konica Minolta KM9888H, orientada a producción semi industrial.",
-  longDescription: "La Allwin C9888H es una impresora solvente rollo a rollo de gran formato orientada a producción semi industrial para comunicación visual. Puede configurarse con hasta 4 cabezales Konica Minolta KM9888H y alcanzar velocidades de hasta 180 m²/h, manteniendo un ancho máximo de impresión de 3,25 metros. Está diseñada para trabajar sobre lonas, vinilos, papeles y otros materiales flexibles en rollo, por lo que puede evaluarse en empresas gráficas que producen cartelería, publicidad exterior y piezas de gran formato en volúmenes medios o altos. Su sistema de alimentación optimizado, el secado infrarrojo con inyección de aire y el suministro de tinta por presión negativa están orientados a sostener una operación continua y estable en jornadas prolongadas.",
+  longDescription: "La Allwin C9888H es una impresora solvente rollo a rollo de gran formato orientada a producción semi industrial para comunicación visual. Puede configurarse con hasta 4 cabezales Konica Minolta KM9888H y alcanzar velocidades de hasta 180 m²/h, con un ancho máximo de impresión de 3,25 metros según la ficha técnica disponible. La página comercial de ISD indica 3,20 m; confirmar la medida de la configuración ofrecida. Está diseñada para trabajar sobre lonas, vinilos, papeles y otros materiales flexibles en rollo, por lo que puede evaluarse en empresas gráficas que producen cartelería, publicidad exterior y piezas de gran formato en volúmenes medios o altos. Su sistema de alimentación optimizado, el secado infrarrojo con inyección de aire y el suministro de tinta por presión negativa están orientados a sostener una operación continua y estable en jornadas prolongadas.",
   metaDescription: "Impresora solvente Allwin C9888H de 3,25 m con hasta 4 cabezales KM9888H y velocidad de hasta 180 m²/h.",
   image: `${imageBase}/allwin-c9888h-plotter-solvente.webp`,
   video: "https://www.youtube.com/embed/wFlCmKBE0Y8",
@@ -594,7 +598,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Ancho de impresión de 3,25 metros",
-  text: "Permite trabajar con materiales flexibles en rollo sobre un ancho máximo de impresión de 3,25 metros.",
+  text: "La ficha técnica indica 3,25 m y la página de ISD 3,20 m; confirmar la configuración ofrecida.",
   },
   {
   title: "Gota variable de 5, 10 y 15 pl",

@@ -1,5 +1,7 @@
+import { dijiDjE1601 } from "./equiposDijiConfirmados.js";
 import { sagaFc6290 } from "./equiposComunicacionVisual.js";
 import { allwinSerieEp1600 } from "./familiasRecuperadas.js";
+import { nuevosTextiles } from "./modelosOficiales2026.js";
 
 const defaultImage = "/images/rubros/textil.webp";
 
@@ -7,6 +9,8 @@ const imageBase = "/images/equipos/textil";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposTextil = [
+  { ...dijiDjE1601, family: "sublimacion", subgroup: "impresion-transferencia" },
+  ...nuevosTextiles,
   { ...allwinSerieEp1600, family: "sublimacion", subgroup: "impresion-transferencia" },
   {
     ...sagaFc6290,
@@ -20,7 +24,7 @@ export const equiposTextil = [
     shortDescription: "Sistema de termofijado para el tratamiento posterior de textiles impresos.",
     longDescription: "El Flora DTGS1950-3M es un sistema de tratamiento térmico para procesos de impresión textil. Puede evaluarse para el fijado de tejidos compatibles luego de la impresión, de acuerdo con la tinta, el material y los parámetros requeridos por cada aplicación.",
     metaDescription: "Flora DTGS1950-3M: sistema de termofijado para el tratamiento posterior de textiles impresos.",
-    image: `${imageBase}/flora-dtgs1950-3m-isd.webp`, video: null, pdf: `${pdfBase}/ISD-Flora-DTGS1950-3M.pdf`, pageReady: true, featured: false,
+    image: `${imageBase}/daniel-moras-flora-dtgs1950-3m.webp`, video: null, pdf: `${pdfBase}/daniel-moras-flora-dtgs1950-3m.pdf`, pageReady: true, featured: false,
     applications: [
       { title: "Tratamiento de textiles impresos", text: "Fijado térmico de tejidos compatibles según la tinta y el proceso de impresión." },
       { title: "Producción textil", text: "Integración de una etapa de tratamiento posterior en flujos de impresión sobre tela." },
@@ -2393,7 +2397,7 @@ export const equiposTextil = [
   family: "sublimacion",
   subgroup: "impresion-transferencia",
   shortDescription: "Impresora industrial para papel de transferencia de hasta 2 metros, configurable con 4 u 8 cabezales Epson S3200 y velocidades de hasta 620 m²/h.",
-  longDescription: "La Flora TX2000EP es una impresora industrial para papel de transferencia por sublimación, diseñada para producciones textiles de gran volumen. Puede configurarse con cuatro u ocho cabezales Epson S3200 y ofrece velocidades de hasta 310 m²/h con cuatro cabezales o 620 m²/h con ocho cabezales. Admite impresión en CMYK y configuraciones ampliadas con naranja, azul y colores fluorescentes, sobre materiales de hasta 2050 mm de ancho. Su estructura permite trabajar con rollos de hasta 1200 kg y 1200 mm de diámetro, mientras que el motor lineal, el riel magnético, la limpieza automática y los sistemas de alimentación y recolección favorecen una operación continua. Puede evaluarse para plantas textiles que necesitan alta productividad en indumentaria, decoración y productos sublimados.",
+  longDescription: "La Flora TX2000EP es una impresora industrial para papel de transferencia por sublimación, diseñada para producciones textiles de gran volumen. Puede configurarse con cuatro u ocho cabezales Epson S3200 y ofrece velocidades de hasta 310 m²/h con cuatro cabezales o 620 m²/h con ocho cabezales según la ficha técnica disponible. La página comercial de ISD menciona hasta 640 m²/h; confirmar configuración y modo. Admite impresión en CMYK y configuraciones ampliadas con naranja, azul y colores fluorescentes, sobre materiales de hasta 2050 mm de ancho. Su estructura permite trabajar con rollos de hasta 1200 kg y 1200 mm de diámetro, mientras que el motor lineal, el riel magnético, la limpieza automática y los sistemas de alimentación y recolección favorecen una operación continua. Puede evaluarse para plantas textiles que necesitan alta productividad en indumentaria, decoración y productos sublimados.",
   metaDescription: "Impresora de sublimación de 2 m con 4 u 8 cabezales Epson S3200, rollos de hasta 1200 kg y velocidad de hasta 620 m²/h.",
   image: `${imageBase}/flora-tx2000ep.webp`,
   video: "https://www.youtube.com/embed/ozakRqKO8UU",

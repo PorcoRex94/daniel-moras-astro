@@ -8,7 +8,8 @@ export const allwinSerieEp1600 = {
   metaDescription: "Allwin Serie EP1600: impresoras de 1,60 m para comunicación visual y sublimación, con distintas configuraciones de cabezales.",
   image: "/images/equipos/comunicacion-visual/allwin-ep1604-impresora-gran-formato.webp",
   pdf: null,
-  video: null,
+  video: "https://www.youtube.com/embed/ttFbYh2qAu0",
+  videoHeading: "Video de referencia de la serie Allwin EP1600; puede mostrar otra variante.",
   pageReady: true,
   featured: false,
   applications: [
@@ -41,7 +42,8 @@ export const sagaSerieAsc = {
   metaDescription: "Saga Serie ASC: plotters de corte por hoja con alimentación automática para etiquetas y packaging en distintos formatos.",
   image: "/images/equipos/comunicacion-visual/saga-sg-asc2301-plotter-corte.webp",
   pdf: "/pdfs/equipos/Saga-Serie-SG-ASC.pdf",
-  video: null,
+  video: "https://www.youtube.com/embed/cLybqKV0AOU",
+  videoHeading: "Video de la serie Saga ASC: muestra la SG-ASC2301.",
   pageReady: true,
   featured: false,
   applications: [

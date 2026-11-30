@@ -1,9 +1,11 @@
 import { sagaSerieAsc } from "./familiasRecuperadas.js";
+import { nuevosPackaging } from "./modelosOficiales2026.js";
 
 const imageBase = "/images/equipos/packaging";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposPackaging = [
+  ...nuevosPackaging,
   { ...sagaSerieAsc, family: "troquelado-digital", subgroup: "mesas-carga-automatica" },
   {
     id: "flora-roc-880", name: "Flora ROC 880", brand: "Flora",
@@ -11,7 +13,7 @@ export const equiposPackaging = [
     shortDescription: "Prensa inkjet digital de bobina para producción de packaging a color.",
     longDescription: "La Flora ROC 880 es una prensa inkjet digital de alimentación en bobina orientada a packaging impreso a color. Trabaja con tintas pigmentadas a base de agua y permite evaluar la producción de estuches y otras aplicaciones compatibles con impresión digital de datos variables.",
     metaDescription: "Flora ROC 880: prensa inkjet digital de bobina para packaging impreso a color.",
-    image: `${imageBase}/flora-roc-880-isd.webp`, video: null, pdf: null, pageReady: true, featured: false,
+    image: `${imageBase}/daniel-moras-flora-roc-880.webp`, video: null, pdf: null, pageReady: true, featured: false,
     applications: [
       { title: "Estuches impresos", text: "Producción de estuches y piezas de packaging sobre papel compatible." },
       { title: "Diseños variables", text: "Impresión digital para trabajos con cambios de diseño y tiradas adaptables." },

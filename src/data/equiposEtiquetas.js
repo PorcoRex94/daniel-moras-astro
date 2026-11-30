@@ -1,7 +1,10 @@
+import { nuevasEtiquetas } from "./modelosOficiales2026.js";
+
 const imageBase = "/images/equipos/etiquetas";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposEtiquetas = [
+  ...nuevasEtiquetas,
   ...[
     { model: "LC-350", width: 350, familyName: "estándar", imageName: "estandar", mode: "Integra troquelado láser, corte longitudinal y corte en hoja para trabajos desde bobina." },
     { model: "LC-520", width: 520, familyName: "estándar", imageName: "estandar", mode: "Integra troquelado láser, corte longitudinal y corte en hoja para trabajos desde bobina." },
@@ -57,7 +60,8 @@ export const equiposEtiquetas = [
   longDescription: "La Flora J-230E es una prensa digital inkjet UV HD para la producción de etiquetas en bobina. Utiliza cabezales piezoeléctricos industriales de alta precisión, configuraciones de cuatro o cinco colores y resolución de 600 × 600 o 600 × 1200 dpi. Ofrece un ancho efectivo de impresión de 230 mm, trabaja con papel estucado, papel sintético y films autoadhesivos de PE, PET o PVC, y admite datos variables como códigos QR, códigos de barras, textos e imágenes. Puede evaluarse para convertidores e imprentas que necesitan producir etiquetas de alta calidad, múltiples referencias y tiradas flexibles en un equipo compacto.",
   metaDescription: "Prensa digital inkjet UV Flora J-230E para etiquetas, CMYK con blanco, 230 mm de ancho y hasta 75 m/min.",
   image: `${imageBase}/flora-j-230e.png`,
-  video: null,
+  video: "https://www.youtube.com/embed/XMxfzk-77Zk",
+  videoHeading: "Video de la serie Flora J: muestra la J-350GT.",
   pdf: `${pdfBase}/Flora-J-230e.pdf`,
   pageReady: true,
   featured: true,
@@ -302,7 +306,7 @@ export const equiposEtiquetas = [
   longDescription: "La Flora FP1350 es una solución industrial que integra impresión digital inkjet, unidades flexográficas y aplicación de barniz en una misma línea. Utiliza cabezales piezoeléctricos industriales, tintas UV en configuración CMYK más blanco y alcanza velocidades de hasta 70 m/min. Su ancho de impresión de 720 a 1350 mm permite trabajar con etiquetas autoadhesivas y materiales de packaging flexible sobre papeles estucados, papeles sintéticos y films de PE, PET o PVC. Puede evaluarse para convertidores e imprentas que necesitan concentrar impresión, colores especiales, primer, barniz, foil en frío o laminado dentro de un flujo industrial de gran formato.",
   metaDescription: "Flora FP1350 con inkjet UV, flexografía y barniz en línea para etiquetas y packaging flexible de hasta 1350 mm de ancho.",
   image: `${imageBase}/flora-fp1350-inkjet-etiquetas.webp`,
-  video: null,
+  video: "https://www.youtube.com/embed/lKlTTZdQnd0",
   pdf: `${pdfBase}/Flora-FP1350.pdf`,
   pageReady: true,
   featured: false,

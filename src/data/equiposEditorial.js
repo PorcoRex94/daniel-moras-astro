@@ -1,7 +1,10 @@
+import { nuevosEditoriales } from "./modelosOficiales2026.js";
+
 const imageBase = "/images/equipos/editorial";
 const pdfBase = "/pdfs/equipos";
 
 export const equiposEditorial = [
+  ...nuevosEditoriales,
   {
   id: "flora-phenix440-e",
   name: "Flora Phenix 440E",
@@ -12,7 +15,8 @@ export const equiposEditorial = [
   longDescription: "La Flora Phenix 440E es una impresora inkjet digital orientada a la producción editorial bajo demanda a cuatro colores en ambas caras. Utiliza cabezales industriales piezoeléctricos, tinta pigmentada al agua e impresión doble faz, con una velocidad máxima de 75 m/min y una velocidad óptima de calidad de 50 m/min. Su configuración incorpora alimentación automática independiente desde bobina, software de control Flora, flujo RIP, corte en línea, apilado desplazado y salida segmentada de bobina a hoja individual. Puede evaluarse para imprentas editoriales, centros de impresión digital y empresas que necesitan producir libros, manuales, publicaciones educativas y trabajos variables con un flujo integrado y escalable.",
   metaDescription: "Impresora inkjet editorial Flora Phenix 440E, cuatro colores en ambas caras, hasta 75 m/min, con alimentación desde bobina y corte en línea.",
   image: `${imageBase}/flora-phenix-440e-inkjet-editorial.webp`,
-  video: null,
+  video: "https://www.youtube.com/embed/OW1gARC8MLM",
+  videoHeading: "Video de la serie Flora Phenix: muestra la Phenix 440.",
   pdf: `${pdfBase}/Phenix-440E.pdf`,
   pageReady: true,
   featured: true,
@@ -262,9 +266,10 @@ export const equiposEditorial = [
   shortDescription: "Rotativa inkjet editorial de cuatro colores en ambas caras, con alimentación desde bobina y corte en línea.",
   longDescription: "La Flora Phenix 330 es una rotativa inkjet digital para producción editorial desde bobina. Imprime a cuatro colores CMYK en ambas caras con cabezales industriales Epson PrecisionCore y tinta pigmentada a base de agua. Ofrece hasta 100 m/min a 1200 x 600 dpi y hasta 50 m/min a 1200 x 1200 dpi, según la configuración de impresión. Integra desenrollado, corte en producción y apilado. La versión Phenix 330 trabaja con papel obra; la Phenix 330C también admite papel coteado.",
   metaDescription: "Flora Phenix 330: rotativa inkjet editorial CMYK doble faz, ancho de impresión de 330 mm y hasta 100 m/min.",
-  image: `${imageBase}/flora-phenix330-isd.webp`,
-  video: null,
-  pdf: `${pdfBase}/Flora-Phenix330-ISD-2026.pdf`,
+  image: `${imageBase}/daniel-moras-flora-phenix330.webp`,
+  video: "https://www.youtube.com/embed/OW1gARC8MLM",
+  videoHeading: "Video de la serie Flora Phenix: muestra la Phenix 440.",
+  pdf: `${pdfBase}/daniel-moras-flora-phenix330.pdf`,
   pageReady: true,
   featured: false,
   featuredLabel: "Equipo destacado",

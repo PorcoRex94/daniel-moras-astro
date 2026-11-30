@@ -152,7 +152,7 @@ const contactHref = `/?equipo=${encodeURIComponent(equipo.name)}#contacto`;
                     rel="noopener noreferrer"
                     class="equipo-button equipo-button--secondary"
                   >
-                    Ver ficha técnica
+                    {equipo.pdfActionLabel ?? "Ver ficha técnica"}
                   </a>
                 )
               }
@@ -199,7 +199,7 @@ const contactHref = `/?equipo=${encodeURIComponent(equipo.name)}#contacto`;
           </article>
 
           <article>
-            <span>Ficha técnica</span>
+            <span>{equipo.pdfLabel ?? "Ficha técnica"}</span>
             {
               equipo.pdf ? (
                 <a href={equipo.pdf} target="_blank" rel="noopener noreferrer">
@@ -315,13 +315,13 @@ const contactHref = `/?equipo=${encodeURIComponent(equipo.name)}#contacto`;
             <header class="equipo-section__heading">
               <p class="equipo-eyebrow">Video</p>
 
-              <h2>Material audiovisual del equipo.</h2>
+              <h2>{equipo.videoHeading ?? "Material audiovisual del equipo."}</h2>
             </header>
 
             <div class="equipo-video">
               <iframe
                 src={equipo.video}
-                title={`Video de ${equipo.name}`}
+                title={equipo.videoHeading ?? `Video de ${equipo.name}`}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
