@@ -1,6 +1,8 @@
 export const rubros = {
   packaging: {
     eyebrow: "Packaging",
+    seoTitle: "Impresión y corte para packaging | Daniel Moras",
+    seoDescription: "Equipos de impresión digital, mesas de corte y terminación para envases, cartón y packaging. Conocé las soluciones y consultá por tu producción.",
     title: "Soluciones de impresión y corte para packaging.",
     description:
       "Tecnología para producir envases, prototipos, piezas gráficas, materiales promocionales y trabajos de packaging con mayor control, calidad y capacidad de respuesta.",
@@ -78,6 +80,8 @@ export const rubros = {
 
   textil: {
     eyebrow: "Industria textil",
+    seoTitle: "Impresoras textiles: sublimación y DTF | Daniel Moras",
+    seoDescription: "Impresoras para sublimación, DTF e impresión directa textil, además de corte e insumos. Conocé opciones para tu producción en Argentina.",
     title: "Equipos de impresión para producción textil.",
     description:
       "Soluciones para talleres, empresas textiles y productores que necesitan imprimir sobre prendas, rollos, telas o materiales sublimables con mayor estabilidad y respaldo técnico.",
@@ -155,6 +159,8 @@ export const rubros = {
 
   editorial: {
     eyebrow: "Editorial",
+    seoTitle: "Impresoras para libros y producción editorial | Daniel Moras",
+    seoDescription: "Equipos inkjet para producción editorial y libros: impresión a color o monocromática, corte y terminación. Consultá por la solución adecuada.",
     title: "Soluciones de impresión y terminación para industria editorial.",
     description:
       "Tecnología orientada a empresas gráficas, imprentas y producciones editoriales que necesitan estabilidad, calidad, continuidad y procesos de terminación más eficientes.",
@@ -232,6 +238,8 @@ export const rubros = {
 
   etiquetas: {
     eyebrow: "Etiquetas",
+    seoTitle: "Impresoras y corte digital de etiquetas | Daniel Moras",
+    seoDescription: "Prensas digitales para etiquetas, corte láser, troquelado y terminación. Explorá equipos y consultá por materiales y volumen de producción.",
     title: "Equipos para impresión y producción de etiquetas.",
     description:
       "Soluciones para empresas que necesitan producir etiquetas con precisión, repetibilidad, buen acabado y capacidad de adaptación a distintos materiales o volúmenes.",
@@ -309,6 +317,8 @@ export const rubros = {
 
   comunicacionVisual: {
     eyebrow: "Comunicación visual",
+    seoTitle: "Impresoras UV y plotters de gran formato | Daniel Moras",
+    seoDescription: "Impresoras UV, plotters y mesas de corte para gráfica, cartelería y comunicación visual. Equipos para materiales rígidos y en rollo.",
     title: "Impresión digital para comunicación visual y gran formato.",
     description:
       "Soluciones para gráfica comercial, cartelería, señalética, displays, gigantografías y piezas visuales que necesitan impacto, versatilidad y buena calidad de impresión.",

@@ -113,7 +113,8 @@ const structuredData = isIndexable ? [...baseSchema, ...extraSchema].filter(Bool
     <meta name="twitter:description" content={description} />
     {isIndexable && <meta name="twitter:image" content={imageUrl} />}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/images/logo-daniel-moras.png" type="image/png" sizes="512x512" />
 
     {structuredData.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
   </head>

@@ -120,7 +120,8 @@
 .blog-carousel__viewport {
   overflow-x: auto;
   scrollbar-width: none;
-  scroll-behavior: smooth;
+  /* El desplazamiento suave se aplica al usar los botones del carrusel. */
+  scroll-behavior: auto;
   scroll-snap-type: x mandatory;
   outline: none;
 }

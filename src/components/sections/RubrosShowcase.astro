@@ -18,6 +18,7 @@ const rubros = [
       "Tintas, partes e insumos para sostener la calidad, cuidar equipos y mantener activa la producción.",
     href: "/insumos",
     image: "/images/rubros/tintas-insumos.webp",
+    imageWidth: 1024,
     imageAlt: "Tintas e insumos para impresión",
   },
   {
@@ -83,7 +84,11 @@ const rubros = [
                 </span>
                 <img
                   src={rubro.image}
+                  srcset={rubro.imageWidth ? undefined : `${rubro.image.replace('.webp', '-960.webp')} 960w, ${rubro.image} 1792w`}
+                  sizes="(max-width: 620px) 100vw, (max-width: 980px) 45vw, 25vw"
                   alt={rubro.imageAlt}
+                  width={rubro.imageWidth ?? 1792}
+                  height="1024"
                   loading="lazy"
                   decoding="async"
                 />

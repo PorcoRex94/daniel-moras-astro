@@ -220,8 +220,8 @@ const heroStyle = `--rubro-hero-image: url("${rubro.image}")`;
 ---
 
 <BaseLayout
-  title={`${rubro.title} | Daniel Moras`}
-  description={rubro.description}
+  title={rubro.seoTitle ?? `${rubro.title} | Daniel Moras`}
+  description={rubro.seoDescription ?? rubro.description}
   image={rubro.image}
   schema={[rubroSchema, breadcrumbSchema]}
 >

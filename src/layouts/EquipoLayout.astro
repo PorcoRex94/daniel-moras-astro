@@ -40,7 +40,10 @@ const relatedEquipment = selectedRelated.length ? selectedRelated : getEquiposRe
 
 // Hay dos fichas del mismo retrofit: distinguir la variante de etiquetas en SEO.
 const titleContext = equipo.id === "retrofit-monoprint-colorprint-etiquetas" ? " para etiquetas" : "";
-const title = `${equipo.name}${titleContext} | ${equipo.brand} | Daniel Moras`;
+const brandSuffix = equipo.name.toLocaleLowerCase("es").includes(equipo.brand.toLocaleLowerCase("es"))
+  ? ""
+  : ` | ${equipo.brand}`;
+const title = `${equipo.name}${titleContext}${brandSuffix} | Daniel Moras`;
 
 const description =
   equipo.metaDescription ??
@@ -75,7 +78,7 @@ const schema = siteUrl ? [
     inLanguage: "es-AR",
     about: {
       "@type": "Thing",
-      name: `${equipo.brand} ${equipo.name}`,
+      name: brandSuffix ? `${equipo.brand} ${equipo.name}` : equipo.name,
     },
   },
   {
@@ -92,7 +95,7 @@ const schema = siteUrl ? [
         "@type": "ListItem",
         position: 2,
         name: "Equipos",
-        item: `${siteUrl}/equipos`,
+        item: `${siteUrl}/equipos/`,
       },
       {
         "@type": "ListItem",

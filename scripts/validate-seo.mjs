@@ -6,6 +6,7 @@ const configuredSiteUrl = (process.env.SITE_URL ?? "").trim().replace(/\/$/, "")
 const indexingEnabled = (process.env.SITE_INDEXING ?? "").trim().toLowerCase() === "true";
 const isIndexable = Boolean(configuredSiteUrl) && indexingEnabled;
 const failures = [];
+const indexableCanonicals = new Set();
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -56,6 +57,11 @@ function inspectPage(filePath, html) {
     if (!canonical?.startsWith(configuredSiteUrl)) {
       failures.push(`${path}: canonical ausente o fuera de SITE_URL.`);
     }
+    if (canonical !== new URL(path, `${configuredSiteUrl}/`).toString()) {
+      failures.push(`${path}: canonical no coincide con la ruta generada.`);
+    } else {
+      indexableCanonicals.add(canonical);
+    }
     if (!/<meta\s+name="robots"\s+content="index, follow"/i.test(html)) {
       failures.push(`${path}: robots no permite indexación con SITE_URL configurada.`);
     }
@@ -82,6 +88,14 @@ if (indexingEnabled && !configuredSiteUrl) {
 if (isIndexable) {
   if (!robots.includes(`Sitemap: ${configuredSiteUrl}/sitemap.xml`)) failures.push("robots.txt no referencia el sitemap de SITE_URL.");
   if (!sitemap.includes("<loc>")) failures.push("sitemap.xml no contiene URLs indexables.");
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push("sitemap.xml contiene URLs duplicadas.");
+  for (const url of sitemapUrls) {
+    if (!indexableCanonicals.has(url)) failures.push(`Sitemap contiene una URL sin canonical correspondiente: ${url}`);
+  }
+  for (const url of indexableCanonicals) {
+    if (!sitemapUrls.includes(url)) failures.push(`Falta canonical en sitemap: ${url}`);
+  }
 } else {
   if (!robots.includes("Disallow: /")) failures.push("robots.txt no bloquea indexación sin SITE_URL.");
   if (sitemap.includes("<loc>")) failures.push("sitemap.xml contiene URLs sin SITE_URL.");

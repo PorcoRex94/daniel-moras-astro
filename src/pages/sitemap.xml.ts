@@ -34,7 +34,7 @@ export async function GET() {
 
   const urls = [...staticPages, ...blogPages, ...equipmentPages, ...supplyPages]
     .map((path) => {
-      const loc = new URL(path ? `/${path}` : "/", siteUrl).toString();
+      const loc = new URL(path ? `/${path}/` : "/", siteUrl).toString();
 
       return `
   <url>
