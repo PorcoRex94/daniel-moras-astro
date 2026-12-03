@@ -16,6 +16,6 @@ export const dijiDjE1601 = {
     { title: "Velocidad", text: "Hasta 21 m²/h en cuatro pasadas; 15 m²/h en seis y 10 m²/h en ocho, según ficha comercial." },
     { title: "Color", text: "Configuración CMYK." },
   ],
-  consultationNotes: ["Aplicación, tipo de tinta y materiales a utilizar.", "Configuración disponible y condiciones de instalación."],
+  consultationNotes: ["Aplicación, tipo de tinta y materiales a utilizar.", "Configuración disponible y condiciones de instalación.", "Confirmar resolución a seis pasadas: el folleto menciona 720 × 1080 dpi en portada y 720 × 1800 dpi en la tabla."],
   relatedRubroLinks: ["textil", "comunicacionVisual"], order: 75,
 };

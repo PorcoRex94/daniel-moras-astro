@@ -19,9 +19,9 @@ export const equiposPackaging = [
       { title: "Diseños variables", text: "Impresión digital para trabajos con cambios de diseño y tiradas adaptables." },
     ],
     features: [
-      { title: "Ancho", text: "Ancho máximo de impresión declarado de 916 mm y bobina de hasta 940 mm." },
-      { title: "Velocidad", text: "Hasta 160 m/min según modo y configuración; ISD indica 80 m/min en su modo de mayor calidad." },
-      { title: "Resolución y tinta", text: "Resolución de hasta 1200 × 1200 dpi y tintas pigmentadas a base de agua." },
+      { title: "Ancho", text: "Un distribuidor de Flora indica 916 mm de impresión y hasta 940 mm de banda; confirmar la configuración local." },
+      { title: "Velocidad", text: "Publicaciones especializadas informan hasta 160 m/min en modo estándar y 80 m/min en máxima calidad; confirmar las condiciones de la unidad ofrecida." },
+      { title: "Resolución y tinta", text: "La documentación disponible indica hasta 1200 × 1200 dpi y tintas pigmentadas a base de agua; confirmar la versión local." },
     ],
     consultationNotes: ["Material, gramaje y ancho de bobina.", "Volumen, calidad y velocidad requeridos."],
     relatedRubroLinks: ["packaging"], order: 50,
@@ -368,16 +368,21 @@ export const equiposPackaging = [
   family: "impresion-packaging",
   subgroup: "motores-inkjet",
   shortDescription: "Motores inkjet single-pass retrofit para integrar impresión monocromática o CMYK en prensas flexográficas y líneas industriales existentes.",
-  longDescription: "Los sistemas Retrofit Monoprint y Colorprint de Industrial Inkjet son motores de impresión inkjet single-pass diseñados para integrarse en prensas flexográficas y otras líneas de producción existentes. Monoprint permite imprimir en un solo color, incluyendo negro, rojo, blanco, barniz o tintas especiales, mientras que Colorprint ofrece configuración CMYK. La plataforma dispone de módulos con distintos anchos de impresión, resoluciones de 360 o 600 dpi y velocidades de 50 a 300 m/min. Puede evaluarse para convertidores de packaging que buscan incorporar impresión digital, datos variables, códigos, blanco, barniz o aplicaciones de seguridad sin reemplazar su equipamiento principal.",
-  metaDescription: "Motores inkjet retrofit Monoprint y Colorprint para packaging, con impresión single-pass a un color o CMYK hasta 300 m/min.",
+  longDescription: "Los sistemas Retrofit Monoprint y Colorprint de Industrial Inkjet son motores de impresión inkjet single-pass diseñados para integrarse en prensas flexográficas y otras líneas de producción existentes. Monoprint permite imprimir en un solo color, incluyendo negro, rojo, blanco, barniz o tintas especiales, mientras que Colorprint ofrece configuración CMYK. La plataforma dispone de módulos con distintos anchos de impresión, resoluciones de 360 o 600 dpi y velocidades de 50 a 300 m/min. Puede evaluarse para convertidores de packaging y etiquetas que buscan incorporar impresión digital, datos variables, códigos, blanco, barniz o aplicaciones de seguridad sin reemplazar su equipamiento principal.",
+  metaDescription: "Motores inkjet retrofit Monoprint y Colorprint para packaging y etiquetas, con impresión single-pass a un color o CMYK.",
   image: `${imageBase}/retrofit-monoprint-colorprint-motor-impresion.webp`,
   video: "https://www.youtube.com/embed/5D3zmkktIOE",
+  videoHeading: "Video de referencia sobre motores de impresión Industrial Inkjet.",
   pdf: `${pdfBase}/Retrofit-Monoprint-y-Colorprint.pdf`,
   pageReady: true,
   featured: false,
   featuredLabel: "Equipo destacado",
   featuredText: "",
   applications: [
+  {
+  title: "Etiquetas con datos variables",
+  text: "Permite incorporar numeración, textos variables y códigos sobre una prensa de etiquetas existente.",
+  },
   {
   title: "Packaging flexible",
   text: "Permite incorporar impresión inkjet digital sobre líneas de bobina para aplicaciones de packaging flexible.",
@@ -445,7 +450,7 @@ export const equiposPackaging = [
   "Resolución, datos variables y requisitos de registro del trabajo.",
   "Espacio disponible y condiciones técnicas para la integración del sistema.",
   ],
-  relatedRubroLinks: ["packaging"],
+  relatedRubroLinks: ["packaging", "etiquetas"],
   order: 5,
   },
 
@@ -458,10 +463,10 @@ export const equiposPackaging = [
   name: "iECHO PK-1209 PRO",
   brand: "iECHO",
   family: "troquelado-digital",
-  subgroup: "mesas-carga-manual",
+  subgroup: "mesas-carga-automatica",
   shortDescription: "Mesa de corte digital para packaging, muestras y tiradas cortas, con corte, medio corte, trazado, marcado y posicionamiento automático por cámara CCD.",
   longDescription: "La iECHO PK-1209 PRO es una mesa de corte digital orientada a la producción personalizada, elaboración de muestras y tiradas cortas para la industria gráfica y de packaging. Permite realizar cortes completos, medios cortes, trazados y marcados sobre diferentes materiales, con un área de trabajo de 120 x 90 cm y una velocidad máxima de 1000 mm/s. Incorpora posicionamiento automático mediante cámara CCD, lectura de códigos de barras y herramientas intercambiables para adaptar el proceso a distintas aplicaciones. Puede evaluarse para empresas de packaging, centros de diseño, imprentas y desarrolladores de prototipos que necesitan producir muestras y piezas terminadas sin fabricar troqueles convencionales.",
-  metaDescription: "Mesa de corte digital iECHO PK-1209 PRO para packaging y prototipos, con área de 120 x 90 cm, cámara CCD y corte de hasta 10 mm.",
+  metaDescription: "Mesa de corte digital iECHO PK-1209 PRO para packaging y prototipos, con área de 120 x 90 cm y cámara CCD; consultar herramientas.",
   image: `${imageBase}/iecho-pk1209-troquelado-digital.webp`,
   video: "https://www.youtube.com/embed/aQVMYNpCiIU",
   pdf: `${pdfBase}/Iecho-PK-1209-PRO.pdf`,
@@ -480,11 +485,11 @@ export const equiposPackaging = [
   },
   {
   title: "Cartón corrugado y cartulinas",
-  text: "Puede procesar cartón corrugado, cartulina, cartón gris y otros materiales utilizados en packaging.",
+  text: "Consultar los cartones compatibles con las herramientas y la versión seleccionadas.",
   },
   {
   title: "Materiales plásticos",
-  text: "Admite aplicaciones sobre PVC, hojas plásticas, plástico ABS y corrugado plástico.",
+  text: "Consultar la compatibilidad de plásticos y su espesor con la versión y herramienta ofrecidas.",
   },
   {
   title: "Gráfica autoadhesiva",
@@ -506,7 +511,7 @@ export const equiposPackaging = [
   },
   {
   title: "Herramienta oscilante EOT",
-  text: "La herramienta oscilante eléctrica de alta frecuencia permite trabajar con una variedad de materiales de hasta 10 mm de espesor.",
+  text: "El folleto presenta EOT para la serie, pero la tabla la distingue en Pro Max. Confirmar herramientas y espesor admisible de la versión seleccionada.",
   },
   {
   title: "Posicionamiento por cámara CCD",
@@ -522,7 +527,7 @@ export const equiposPackaging = [
   },
   {
   title: "Compatibilidad de archivos",
-  text: "Admite formatos de datos PLT, DXT y HP/GL para integrar los trabajos al flujo de corte digital.",
+  text: "Admite formatos de datos PLT, DXF y HP/GL para integrar los trabajos al flujo de corte digital.",
   },
   ],
   consultationNotes: [
@@ -531,6 +536,7 @@ export const equiposPackaging = [
   "Operaciones necesarias: corte completo, medio corte, marcado, trazado o plegado.",
   "Volumen de muestras, prototipos o tiradas cortas a producir.",
   "Necesidad de herramientas opcionales o procesamiento de material en rollo.",
+  "Confirmar EOT: el folleto la presenta para PK-1209 Pro, pero su tabla la distingue en la columna Pro Max.",
   "Espacio, alimentación eléctrica y condiciones ambientales disponibles para la instalación.",
   ],
   relatedRubroLinks: ["packaging"],
@@ -541,7 +547,7 @@ export const equiposPackaging = [
   name: "iECHO PK-0604 | PK-0705",
   brand: "iECHO",
   family: "troquelado-digital",
-  subgroup: "mesas-carga-manual",
+  subgroup: "mesas-carga-automatica",
   shortDescription: "Mesas de corte digital compactas para packaging, muestras y tiradas cortas, con corte, medio corte, trazado, marcado y posicionamiento automático.",
   longDescription: "La serie iECHO PK-0604 | PK-0705 está orientada a la producción personalizada, elaboración de muestras y tiradas cortas para la industria gráfica y de packaging. Estos equipos permiten realizar cortes completos, medios cortes, trazados y marcados mediante herramientas digitales, con posicionamiento automático por cámara CCD y gestión de trabajos mediante códigos de barras. Según la versión, ofrecen áreas de corte de 60 x 40 cm o 75 x 53 cm, velocidades de hasta 1000 mm/s y capacidad para procesar distintos materiales. Pueden evaluarse para empresas de packaging, estudios de diseño, imprentas y centros de prototipado que necesitan producir muestras y piezas personalizadas sin recurrir a troqueles convencionales.",
   metaDescription: "Mesas de corte digital iECHO PK-0604 y PK-0705 para packaging y prototipos, con cámara CCD y velocidad de hasta 1000 mm/s.",
@@ -1137,8 +1143,8 @@ export const equiposPackaging = [
   family: "corte-terminacion",
   subgroup: "prototipado-packaging",
   shortDescription: "Sistema de corte industrial de gran formato con transmisión por engranaje y cremallera, diseñado para materiales gruesos, rígidos y aplicaciones intensivas.",
-  longDescription: "La Kartech Serie GK es una plataforma de corte industrial desarrollada para procesar materiales gruesos, rígidos y de gran tamaño. Su sistema servo con transmisión por engranaje y cremallera está orientado a trabajos intensivos que requieren estabilidad estructural, precisión en recorridos largos y durabilidad. La serie ofrece áreas de corte de hasta 3200 x 3000 mm y, en las versiones H con eje Z reforzado, capacidad para materiales de hasta 120 mm de espesor. Puede configurarse con herramientas de corte, oscilado, fresado, medio corte, V-Cut, corte circular, hendido y medición de altura, por lo que puede evaluarse para prototipado avanzado, packaging estructural y procesamiento de placas técnicas.",
-  metaDescription: "Sistema de corte industrial Kartech Serie GK, con transmisión por cremallera, áreas de hasta 3200 x 3000 mm y corte de hasta 120 mm.",
+  longDescription: "La Kartech Serie GK es una plataforma de corte industrial desarrollada para procesar materiales gruesos, rígidos y de gran tamaño. Su sistema servo con transmisión por engranaje y cremallera está orientado a trabajos intensivos que requieren estabilidad estructural, precisión en recorridos largos y durabilidad. La serie ofrece formatos de hasta 2500 x 4000 mm o 3200 x 3000 mm y, en las versiones H con eje Z reforzado, capacidad para materiales de hasta 120 mm de espesor. Puede configurarse con herramientas de corte, oscilado, fresado, medio corte, V-Cut, corte circular, hendido y medición de altura, por lo que puede evaluarse para prototipado avanzado, packaging estructural y procesamiento de placas técnicas.",
+  metaDescription: "Sistema de corte industrial Kartech Serie GK, con transmisión por cremallera, formatos de hasta 2500 x 4000 mm o 3200 x 3000 mm y corte de hasta 120 mm.",
   image: `${imageBase}/sistema-corte-kartech-serie-gk.webp`,
   video: "https://www.youtube.com/embed/asiB0_u3IQ8",
   pdf: `${pdfBase}/Kartech-Serie-GK.pdf`,
@@ -1165,7 +1171,7 @@ export const equiposPackaging = [
   },
   {
   title: "Piezas de gran formato",
-  text: "Las diferentes configuraciones permiten trabajar con áreas de corte de hasta 3200 x 3000 mm.",
+  text: "Las diferentes configuraciones permiten trabajar con áreas de 2500 x 4000 mm o 3200 x 3000 mm, entre otras.",
   },
   {
   title: "Materiales de gran espesor",

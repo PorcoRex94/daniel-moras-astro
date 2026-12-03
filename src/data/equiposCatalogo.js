@@ -4,6 +4,8 @@ import { equiposPackaging } from "./equiposPackaging.js";
 import { equiposComunicacionVisual } from "./equiposComunicacionVisual.js";
 import { equiposEtiquetas } from "./equiposEtiquetas.js";
 import { equiposEditorial } from "./equiposEditorial.js";
+import { familiasRubros } from "./familiasRubros.js";
+import { prepararEquipoPublico } from "./publicacionEquipos.js";
 
 const fuentesPorRubro = [
   { rubro: "textil", equipos: equiposTextil },
@@ -26,9 +28,18 @@ export const equiposOriginales = fuentesPorRubro.flatMap(({ rubro, equipos }) =>
   })),
 );
 
+// La misma selección alimenta fichas, catálogo, filtros y páginas de rubro.
+export const equiposContextuales = equiposOriginales.map(prepararEquipoPublico);
+export const equiposPorRubroPublicados = Object.fromEntries(
+  fuentesPorRubro.map(({ rubro }) => [
+    rubro,
+    equiposContextuales.filter((equipo) => equipo.rubroFuente === rubro && equipo.pageReady),
+  ]),
+);
+
 const variantesPorId = new Map();
 
-for (const equipo of equiposOriginales) {
+for (const equipo of equiposContextuales) {
   const variantes = variantesPorId.get(equipo.id) ?? [];
   variantes.push(equipo);
   variantesPorId.set(equipo.id, variantes);
@@ -135,6 +146,65 @@ export const equiposCatalogo = tarjetasCatalogo.map((tarjeta) => {
   };
 });
 
+// El catálogo general usa las mismas familias y datos que las fichas y rubros.
+// La selección comercial conserva su orden; una tarjeta de serie no representa
+// una ficha individual y se incluye por separado como consulta comercial.
+const tarjetasPorEquipo = new Map(
+  equiposCatalogo.filter((tarjeta) => tarjeta.equipoId).map((tarjeta) => [tarjeta.equipoId, tarjeta]),
+);
+
+// Un video identificado como referencia de una serie u otro modelo sigue en
+// la ficha, pero no cumple el filtro de video específico del equipo.
+const tieneVideoEspecifico = (equipo) => equipo.variantes.some((variante) =>
+  Boolean(variante.video) && !/\b(?:muestra|referencia|otra variante)\b/i.test(variante.videoHeading ?? ""),
+);
+
+const tarjetaCanonica = (equipo) => {
+  const familia = familiasRubros[equipo.rubro]?.find((item) => item.id === equipo.family);
+  const grupo = familia?.subgroups?.find((item) => item.id === equipo.subgroup);
+  const contextos = equipo.variantes.map((variante) => {
+    const familiaContexto = familiasRubros[variante.rubroFuente]?.find((item) => item.id === variante.family);
+    const grupoContexto = familiaContexto?.subgroups?.find((item) => item.id === variante.subgroup);
+    return {
+      rubro: variante.rubroFuente,
+      categoryId: variante.family,
+      category: familiaContexto?.title ?? "Sin clasificar",
+      subcategory: grupoContexto?.title ?? "",
+      technology: grupoContexto?.title ?? familiaContexto?.title ?? "Sin clasificar",
+    };
+  });
+  const comercial = tarjetasPorEquipo.get(equipo.id);
+  return {
+    ...comercial,
+    id: equipo.id,
+    equipoId: equipo.id,
+    name: equipo.name,
+    brand: equipo.brand,
+    image: equipo.image,
+    imageAlt: equipo.imageAlt ?? equipo.name,
+    description: equipo.shortDescription,
+    categoryId: equipo.family,
+    category: familia?.title ?? "Sin clasificar",
+    subcategory: grupo?.title ?? "",
+    technology: grupo?.title ?? familia?.title ?? "Sin clasificar",
+    contextos,
+    rubros: equipo.rubros,
+    hasVideo: tieneVideoEspecifico(equipo),
+    tags: unique([familia?.title, grupo?.title]),
+    destino: { href: `/equipos/${equipo.id}/`, action: "Ver equipo", ariaLabel: `Ver ${equipo.name}` },
+  };
+};
+
+const porIdPublicado = new Map(equiposPublicados.map((equipo) => [equipo.id, equipo]));
+const seleccionPublicada = equiposCatalogo
+  .filter((tarjeta) => tarjeta.equipoId && porIdPublicado.has(tarjeta.equipoId))
+  .map((tarjeta) => tarjetaCanonica(porIdPublicado.get(tarjeta.equipoId)));
+const idsSeleccionados = new Set(seleccionPublicada.map((tarjeta) => tarjeta.id));
+export const equiposBusqueda = [
+  ...seleccionPublicada,
+  ...equiposPublicados.filter((equipo) => !idsSeleccionados.has(equipo.id)).map(tarjetaCanonica),
+];
+
 export const equiposLegacyRedirects = Object.fromEntries(
   tarjetasCatalogo
     .map((tarjeta) => [tarjeta.id, getDestinoCatalogo(tarjeta)])
@@ -151,10 +221,18 @@ export const getEquiposRelacionados = (equipo, limit = 3) => {
       item,
       coincidencias: item.rubros.filter((rubro) => rubrosDelEquipo.has(rubro))
         .length,
+      mismoProceso: item.variantes.some((variante) =>
+        equipo.variantes.some((actual) => actual.rubroFuente === variante.rubroFuente && actual.family === variante.family && actual.subgroup === variante.subgroup),
+      ),
+      mismaFamilia: item.variantes.some((variante) =>
+        equipo.variantes.some((actual) => actual.rubroFuente === variante.rubroFuente && actual.family === variante.family),
+      ),
     }))
     .filter(({ coincidencias }) => coincidencias > 0)
     .sort(
       (a, b) =>
+        Number(b.mismoProceso) - Number(a.mismoProceso) ||
+        Number(b.mismaFamilia) - Number(a.mismaFamilia) ||
         b.coincidencias - a.coincidencias ||
         (a.item.order ?? 999) - (b.item.order ?? 999) ||
         a.item.name.localeCompare(b.item.name, "es"),

@@ -36,24 +36,24 @@ export const nuevosTextiles = [
     consultationNotes: consultaTextil, relatedRubroLinks: ["textil"], order: 70,
   })),
   ...[
-    { model: "TX2600EP", id: "flora-tx2600ep", width: "2,60", material: "2,70", image: "tx2600ep" },
-    { model: "TX3200EP", id: "flora-tx3200ep", width: "3,20", material: "3,30", image: "tx3200ep" },
-  ].map(({ model, id, width, material, image }) => ({
+    { model: "TX2600EP", id: "flora-tx2600ep", width: "2,60", image: "tx2600ep", speedReference: "900 m²/h a una pasada y 450 m²/h a dos pasadas" },
+    { model: "TX3200EP", id: "flora-tx3200ep", width: "3,20", image: "tx3200ep", speedReference: "1100 m²/h a una pasada y 550 m²/h a dos pasadas" },
+  ].map(({ model, id, width, image, speedReference }) => ({
     id, name: `Flora ${model}`, brand: "Flora", family: "sublimacion", subgroup: "impresion-transferencia",
-    shortDescription: `Impresora de sublimación de ${width} m, con configuración de 4 a 8 cabezales.`,
-    longDescription: `La Flora ${model} forma parte de la serie TX de impresión por sublimación sobre papel de transferencia. ISD indica ${width} m de ancho de impresión, hasta ${material} m de material y configuraciones de 4 a 8 cabezales Epson industriales. La velocidad declarada es de hasta 310 m²/h con cuatro cabezales o 620 m²/h con ocho, según el modo y la configuración. La fotografía es una referencia publicada para este modelo; confirmar la configuración y solicitar la ficha técnica específica.`,
-    metaDescription: `Flora ${model}: impresora de sublimación de ${width} m, con 4 a 8 cabezales Epson industriales.`,
+    shortDescription: `Impresora de sublimación de ${width} m para papel de transferencia.`,
+    longDescription: `La Flora ${model} forma parte de la serie TX de impresión por sublimación sobre papel de transferencia. Un catálogo de otro mercado identifica ${width} m de ancho de impresión y configuraciones de 4 a 8 cabezales Epson S3200. La fotografía es una referencia publicada para este modelo; confirmar el ancho de material, la productividad y la configuración ofrecida localmente.`,
+    metaDescription: `Flora ${model}: impresora de sublimación de ${width} m para papel de transferencia.`,
     image: `/images/equipos/textil/daniel-moras-flora-${image}.webp`,
     imageAlt: `Imagen de referencia publicada para la Flora ${model}`,
     pdf: null, video: videoTx, videoHeading: "Video de la serie Flora TX: muestra la TX2000EP.",
     pageReady: true, featured: false, applications: aplicacionesTextiles,
     features: [
-      { title: "Ancho", text: `Hasta ${width} m de impresión y ${material} m de material, según ISD.` },
-      { title: "Cabezales", text: "Configuraciones de 4 a 8 cabezales Epson industriales." },
-      { title: "Velocidad", text: "ISD indica hasta 310 m²/h con cuatro cabezales o 620 m²/h con ocho; confirmar el modo de trabajo." },
+      { title: "Ancho", text: `Hasta ${width} m de impresión según un catálogo del modelo de otro mercado; confirmar ancho de material y configuración local.` },
+      { title: "Cabezales", text: "Un catálogo del modelo indica configuraciones de 4 a 8 cabezales Epson S3200; confirmar la oferta local." },
+      { title: "Velocidad", text: `Un catálogo de otro mercado indica, con ocho cabezales, ${speedReference}. Otras referencias indican 310/620 m²/h sin condiciones comparables; confirmar la productividad de la configuración local.` },
       { title: "Aplicación", text: "Impresión de papel de transferencia para sublimación." },
     ],
-    consultationNotes: consultaTextil, relatedRubroLinks: ["textil"], order: 71,
+    consultationNotes: [...consultaTextil, "Confirmar ancho de material, productividad por modo y ficha técnica de la configuración ofrecida en Argentina."], relatedRubroLinks: ["textil"], order: 71,
   })),
 ];
 
@@ -99,9 +99,9 @@ export const nuevosEditoriales = [
     { model: "Swift 660 Ultra", id: "flora-swift660-ultra", width: "66 cm", speed: 140, image: "660-ultra-referencia" },
   ].map(({ model, id, width, speed, image }) => ({
     id, name: `Flora ${model}`, brand: "Flora", family: "impresion-editorial", subgroup: "inkjet-editorial",
-    shortDescription: `Rotativa inkjet monocromática de doble faz, hasta ${speed} m/min. Imagen referencial de la serie Swift.`,
-    longDescription: `La Flora ${model} es una rotativa inkjet monocromática para producción editorial desde bobina. El catálogo indica impresión negra en ambas caras, ancho de impresión de hasta ${width} y velocidad máxima de ${speed} m/min. La imagen es una referencia de la serie Swift y puede diferir de la configuración ofrecida.`,
-    metaDescription: `Flora ${model}: rotativa editorial monocromática de doble faz, hasta ${speed} m/min y ${width} de ancho de impresión.`,
+    shortDescription: model.includes("Ultra") ? "Rotativa inkjet monocromática de doble faz. Imagen referencial de la serie Swift." : `Rotativa inkjet monocromática de doble faz, hasta ${speed} m/min. Imagen referencial de la serie Swift.`,
+    longDescription: model.includes("Ultra") ? `La Flora ${model} es una rotativa inkjet monocromática para producción editorial desde bobina. El catálogo indica impresión negra en ambas caras y ancho de impresión de hasta ${width}. La tabla técnica indica 140 m/min para este modelo; el texto general menciona hasta 160 m/min sin identificar la variante. Confirmar la velocidad de la configuración ofrecida. La imagen es una referencia de la serie Swift y puede diferir de la configuración ofrecida.` : `La Flora ${model} es una rotativa inkjet monocromática para producción editorial desde bobina. El catálogo indica impresión negra en ambas caras, ancho de impresión de hasta ${width} y velocidad máxima de ${speed} m/min. La imagen es una referencia de la serie Swift y puede diferir de la configuración ofrecida.`,
+    metaDescription: model.includes("Ultra") ? `Flora ${model}: rotativa editorial monocromática de doble faz y ${width} de ancho de impresión.` : `Flora ${model}: rotativa editorial monocromática de doble faz, hasta ${speed} m/min y ${width} de ancho de impresión.`,
     image: `/images/equipos/editorial/daniel-moras-flora-swift-${image}.webp`,
     imageAlt: "Imagen de referencia de la serie Flora Swift; la configuración puede variar",
     pdf: `${pdfBase}/daniel-moras-flora-editorial-catalogo.pdf`, pdfLabel: "Catálogo editorial", pdfActionLabel: "Ver catálogo editorial", video: videoSwift,
@@ -110,10 +110,13 @@ export const nuevosEditoriales = [
     features: [
       { title: "Impresión", text: "Inkjet monocromática negra en ambas caras, desde bobina." },
       { title: "Ancho de impresión", text: `Hasta ${width} según el modelo.` },
-      { title: "Velocidad", text: `Hasta ${speed} m/min según el catálogo de la serie.` },
+      { title: "Velocidad", text: model.includes("Ultra") ? "La tabla indica 140 m/min para este modelo; el texto general menciona hasta 160 m/min sin identificar variante. Confirmar la configuración." : `Hasta ${speed} m/min según el catálogo de la serie.` },
       { title: "Salida", text: "El catálogo describe corte en línea y apilado; confirmar configuración y opciones." },
     ],
-    consultationNotes: consultaEditorial, relatedRubroLinks: ["editorial"], order: 70,
+    consultationNotes: model.includes("Ultra")
+      ? [...consultaEditorial, "Confirmar velocidad: la tabla indica 140 m/min para Ultra y el texto general del catálogo menciona hasta 160 m/min."]
+      : consultaEditorial,
+    relatedRubroLinks: ["editorial"], order: 70,
   })),
   {
     id: "flora-phenix440-ultra", name: "Flora Phenix 440 Ultra", brand: "Flora", family: "impresion-editorial", subgroup: "inkjet-editorial",

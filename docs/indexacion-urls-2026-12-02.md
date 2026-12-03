@@ -1,0 +1,100 @@
+# URL de Search Console y respuesta actual — 2 de diciembre de 2026
+
+El estado de Search Console corresponde al informe actualizado el 26/11/2026; la respuesta HTTP fue consultada el 2/12/2026. “Descubierta” y “rastreada” no indican por sí mismos una causa técnica; son estados de Google. Las respuestas actuales se midieron con HEAD sin seguir redirecciones. Los 38 destinos distintos de las 44 redirecciones respondieron 200 al seguir la normalización de barra final. La identidad se contrastó por denominación; esto no demuestra que cada especificación histórica coincida. La ruta genérica flora-swift requiere comprobar si se refería concretamente a Swift 440.
+
+| URL | Motivo informado por Google | Respuesta actual | Acción o causa comprobada | Prioridad |
+|---|---|---|---|---|
+| `https://danielmoras.com.ar/comunicacionVisual/a-180-i3200/45` | Descubierta: actualmente sin indexar | 404 | Sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/bk4/2` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-bk4`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/c320-uv-pro/7` | Descubierta: actualmente sin indexar | 404 | No equiparar a C3200 UV Pro sin confirmar identidad; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/c320-uv/8` | Descubierta: actualmente sin indexar | 404 | La C3200 UV actual presenta cabezales y rendimiento diferentes; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/c512i/43` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/allwin-c512i`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/cjv330-160/12` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta en catálogo; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/dj-e1601/42` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/diji-dj-e1601`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/e3200-uv/6` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/allwin-e3200-uv`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/ep1600/41` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/allwin-serie-ep1600`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/ep1908/40` | Descubierta: actualmente sin indexar | 404 | Sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/fy1600se/35` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/fayon-fy1600se`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/hb1800-uv/18` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/allwin-hb1800-uv`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/lc1390n/33` | Descubierta: actualmente sin indexar | 404 | G-Weike sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/lc6090/32` | Descubierta: actualmente sin indexar | 404 | G-Weike sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-bk3/30` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-bk3`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-cg-fxii-plus/9` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-cjv150/28` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-cjv200/1` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-cjv300-plus/27` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-sg-asc/5` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/saga-serie-asc`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-sg-ciip/26` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/saga-serie-sg-ciip`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-tk4s/25` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-tk4s`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/serie-ucjv300/24` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/sg-sc2310/15` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/saga-sg-sc2310`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/sg-sc30ii/16` | Descubierta: actualmente sin indexar | 404 | SC30II Pro+ es otra versión con diferencias de cabezales; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/smart-table/23` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/fayon-smart-table`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/comunicacionVisual/ujv100-160/22` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/uv4060/37` | Descubierta: actualmente sin indexar | 404 | Apex sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/uv6090i/36` | Descubierta: actualmente sin indexar | 404 | Apex sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/comunicacionVisual/x2512ep-pro/20` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-x2512ep-pro`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/editorial/be-hp218/3` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/diji-be-hp218`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/editorial/phenix-330/4` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-phenix330`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/editorial/phenix440/2` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-phenix440`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/editorial/swift440/1` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-swift440`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/etiquetas/j-350gt/1` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-j350gt`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/etiquetas/j-350gt/4` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-j350gt`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/etiquetas/monoprint--colorprint/5` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/retrofit-monoprint-colorprint-etiquetas`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/flora-swift` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-swift440`; el destino final responde 200; la URL antigua identifica la familia Swift sin número: confirmar que se refiriera a 440. | Revisión |
+| `https://danielmoras.com.ar/insumos/allwin-es1-1l/16` | Descubierta: actualmente sin indexar | 404 | Insumo sin reemplazo exacto comprobado; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/insumos/allwin-es2-500ml/13` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/insumos/allwin-es2-500ml`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/insumos/allwin-solvente-k512i/11` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/insumos/allwin-solvent-k512i`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/insumos/allwin-uv-led-epsh-hard/10` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/insumos/allwin-uv-led-epsh-hard`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/insumos/allwin-uv-r2r/9` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/insumos/allwin-uv-r2r`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/insumos/diji-film-dtf/3` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/insumos/diji-film-dtf`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/linea-diji/diji-pw-2/2` | Descubierta: actualmente sin indexar | 404 | PW retirada por indicación comercial; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/linea-diji/diji-pw-3/3` | Descubierta: actualmente sin indexar | 404 | PW retirada por indicación comercial; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/linea-diji/diji-pw-4/4` | Descubierta: actualmente sin indexar | 404 | PW retirada por indicación comercial; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/linea-diji/diji-pw-5/5` | Descubierta: actualmente sin indexar | 404 | PW retirada por indicación comercial; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/linea-diji/diji-pw-6/6` | Descubierta: actualmente sin indexar | 404 | PW retirada por indicación comercial; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/packaging/bk4/3` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-bk4`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/packaging/c25h-pro/9` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-c25h-pro`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/packaging/pk-0604--pk-0705/8` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-pk0604-pk0705`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/packaging/pk-1209-pro/7` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-pk1209-pro`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/packaging/serie-bk3/6` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-bk3`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/packaging/serie-ep-uv/2` | Descubierta: actualmente sin indexar | 404 | Serie DIJI sin equivalencia exacta confirmada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/packaging/serie-pw/1` | Descubierta: actualmente sin indexar | 404 | Familia PW retirada por indicación comercial; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/packaging/serie-tk4s/5` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-tk4s`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/a-180-i3200/25` | Descubierta: actualmente sin indexar | 404 | Sin ficha exacta comprobada; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/textil/c300/23` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/hd-digital-c300`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/c400/22` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/hd-digital-c400`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/dj-e1601/21` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/diji-dj-e1601`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/glsa/18` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-glsa`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/glsc/17` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-glsc`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/serie-s/14` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/pengda-serie-s`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/serie-ul-vd/12` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/unikonex-serie-ul-vd`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/sh600r/11` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/hd-digital-sh600r`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/spreading-machine/10` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/iecho-spreading-machine`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/t160ep/9` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-t160ep`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/textil/ts100-1600/8` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/textil/ts330-1600/7` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/textil/ts55-1800/6` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/textil/txf150-75/4` | Descubierta: actualmente sin indexar | 404 | Mimaki sin ficha exacta; conservar 404. | Revisión comercial |
+| `https://danielmoras.com.ar/textil/x3/3` | Descubierta: actualmente sin indexar | 301 | Redirige a `https://danielmoras.com.ar/equipos/flora-x3`; el destino final responde 200; la denominación del modelo o familia coincide. | Revisión |
+| `https://danielmoras.com.ar/assets/pdfs/Allwin-EP1600-ISD-16-08-2024-web.pdf` | Rastreada: actualmente sin indexar | 404 | El PDF local EP1600 UV es otra tecnología; sin sustituto comprobado, conservar 404. | Baja: PDF histórico |
+| `https://danielmoras.com.ar/assets/pdfs/Allwin-EP3200-ISD-Moras-27-08-2024-web.pdf` | Rastreada: actualmente sin indexar | 404 | Propuesta 301 a `/pdfs/equipos/Allwin-EP3200.pdf`: misma familia, edición 2025; verificar diferencias de edición antes de instalar. | Baja: PDF histórico |
+| `https://danielmoras.com.ar/assets/pdfs/DIJI-PW-4-HP-A3-1H-17-10-2024-web.pdf` | Rastreada: actualmente sin indexar | 404 | PW retirada; sin reemplazo pertinente, conservar 404. | Baja: PDF histórico |
+| `https://danielmoras.com.ar/assets/pdfs/DIJI-Serie-TX-22-12-2022.pdf` | Rastreada: actualmente sin indexar | 404 | Propuesta 301 a `/pdfs/equipos/DIJI-Serie-TX.pdf`: misma serie, edición 2025; verificar diferencias antes de instalar. | Baja: PDF histórico |
+| `https://danielmoras.com.ar/assets/pdfs/Saga-SG-SC30II-13-09-2024-web.pdf` | Rastreada: actualmente sin indexar | 404 | SC30II Pro+ es otra versión; sin equivalente exacto, conservar 404. | Baja: PDF histórico |
+| `https://danielmoras.com.ar/assets/pdfs/Unikonex-Serie-UL-VD-15-12-2022.pdf` | Rastreada: actualmente sin indexar | 404 | Propuesta 301 a `/pdfs/equipos/Unikonex-Serie-UL-VD.pdf`: misma serie, edición 2026; verificar diferencias antes de instalar. | Baja: PDF histórico |
+| `http://danielmoras.com.ar/` | Página con redirección (último rastreo: 16/11/2026) | Redirección a HTTPS | Exclusión esperable; mantener la URL canónica HTTPS. | Sin corrección |
+
+No se accionó “Validar corrección” ni se solicitó indexación desde este informe.
+
+## Propuesta local, no aplicada
+
+Las tres equivalencias de PDF de la tabla son versiones posteriores de la misma serie, no copias certificadas del documento antiguo. Los tres destinos respondieron HTTP 200 y `application/pdf` el 2/12. Antes de instalar los 301, cotejar el contenido y la vigencia de las ediciones antiguas si se recuperan. No se publicaron reglas ni se modificó Hostinger. Las otras 32 direcciones 404 se conservan sin redirigir de forma indiscriminada.
+
+Reglas candidatas para revisión, no instaladas, sujetas a confirmar que una edición posterior sea el reemplazo comercial apropiado:
+
+```apache
+RewriteRule ^assets/pdfs/Allwin-EP3200-ISD-Moras-27-08-2024-web\.pdf$ /pdfs/equipos/Allwin-EP3200.pdf [R=301,L,NE]
+RewriteRule ^assets/pdfs/DIJI-Serie-TX-22-12-2022\.pdf$ /pdfs/equipos/DIJI-Serie-TX.pdf [R=301,L,NE]
+RewriteRule ^assets/pdfs/Unikonex-Serie-UL-VD-15-12-2022\.pdf$ /pdfs/equipos/Unikonex-Serie-UL-VD.pdf [R=301,L,NE]
+```

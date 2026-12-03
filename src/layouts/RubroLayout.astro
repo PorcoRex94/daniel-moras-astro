@@ -6,11 +6,7 @@ import { getSiteUrl } from "../lib/site-url.js";
 import { rubros } from "../data/rubros";
 import { equipos } from "../data/equipos";
 import { familiasRubros } from "../data/familiasRubros";
-import { equiposTextil } from "../data/equiposTextil";
-import { equiposPackaging } from "../data/equiposPackaging";
-import { equiposComunicacionVisual } from "../data/equiposComunicacionVisual";
-import { equiposEtiquetas } from "../data/equiposEtiquetas";
-import { equiposEditorial } from "../data/equiposEditorial";
+import { equiposPorRubroPublicados } from "../data/equiposCatalogo";
 
 const { rubro } = Astro.props;
 
@@ -353,35 +349,35 @@ const heroStyle = `--rubro-hero-image: url("${rubro.image}")`;
       currentRubroKey === "textil" ? (
         <RubroEquipmentGroups
           families={familiasRubros.textil}
-          equipment={equiposTextil}
+          equipment={equiposPorRubroPublicados.textil}
           rubroLabel="Industria textil"
           hideHeading={true}
         />
       ) : currentRubroKey === "packaging" ? (
         <RubroEquipmentGroups
           families={familiasRubros.packaging}
-          equipment={equiposPackaging}
+          equipment={equiposPorRubroPublicados.packaging}
           rubroLabel="Packaging"
           hideHeading={true}
         />
       ) : currentRubroKey === "comunicacionVisual" ? (
         <RubroEquipmentGroups
           families={familiasRubros.comunicacionVisual}
-          equipment={equiposComunicacionVisual}
+          equipment={equiposPorRubroPublicados.comunicacionVisual}
           rubroLabel="Comunicación visual"
           hideHeading={true}
         />
       ) : currentRubroKey === "etiquetas" ? (
         <RubroEquipmentGroups
           families={familiasRubros.etiquetas}
-          equipment={equiposEtiquetas}
+          equipment={equiposPorRubroPublicados.etiquetas}
           rubroLabel="Etiquetas"
           hideHeading={true}
         />
       ) : currentRubroKey === "editorial" ? (
         <RubroEquipmentGroups
           families={familiasRubros.editorial}
-          equipment={equiposEditorial}
+          equipment={equiposPorRubroPublicados.editorial}
           rubroLabel="Editorial"
           hideHeading={true}
         />

@@ -2,7 +2,14 @@
 
 La web se publicó el 29 de noviembre de 2026 con autorización. Este documento conserva el procedimiento y los resultados de la migración.
 
-## Estado publicado
+## Actualización publicada el 3 de diciembre de 2026
+
+- Se publicó el catálogo de 121 fichas, con 76 redirecciones directas verificadas. Las tres fichas excluidas y `design-review` respondieron 404; el sitemap contiene las 121 fichas públicas.
+- Se comprobaron Home, cinco rubros, todas las fichas, búsqueda, filtros, paginación, una muestra de PDF y la validación del endpoint. Una consulta real fue aceptada y el usuario confirmó recepción en ambas casillas y Reply-To correcto.
+- Se conservó la API PHP activa y su configuración privada. La copia exacta inmediatamente anterior quedó en `/home/USUARIO_HOSTING/domains/danielmoras.com.ar/.public_html-previo-20261203-v1/`; el respaldo comprimido anterior sigue en `/home/USUARIO_HOSTING/danielmoras-form-private/backups/web-antes-actualizacion-20261203.tar.gz`. Cotejar el estado vigente antes de cualquier reversión.
+- La clave SSH temporal utilizada para la publicación se retiró del servidor y del equipo. No se modificó DNS.
+
+## Estado histórico de la publicación del 29 de noviembre
 
 - El sitio activo está en `https://danielmoras.com.ar`, con HTTPS y redirección de `www` al dominio sin `www`. No se modificó DNS.
 - Las 133 URLs del sitemap respondieron correctamente y se verificaron sus títulos, descripciones, canónicas y H1. Las 74 redirecciones preparadas respondieron 301; una ruta inexistente respondió 404. Las 47 rutas antiguas sin equivalencia confirmada siguen pendientes de revisión comercial.

@@ -32,7 +32,7 @@ export const equiposEtiquetas = [
       { title: "Trabajos de formas variables", text: "Producción de diseños con contornos diversos sin utilizar troqueles físicos." },
     ],
     features: [
-      { title: "Ancho máximo de banda", text: `Hasta ${item.width} mm, de acuerdo con la documentación comercial.` },
+      { title: "Ancho de trabajo", text: `ISD indica hasta ${item.width} mm de banda; el fabricante expresa ${item.width} mm como ancho de corte. Confirmar ambas medidas para la configuración ofrecida.` },
       { title: "Familia de equipo", text: item.mode },
       { title: "Corte digital", text: "El proceso láser permite preparar trabajos a partir de archivos digitales." },
       { title: "Configuración", text: "La cantidad de cabezales, la potencia y los módulos disponibles dependen de la configuración a consultar." },
@@ -56,9 +56,9 @@ export const equiposEtiquetas = [
   brand: "Flora",
   family: "impresion-etiquetas",
   subgroup: "inkjet-etiquetas",
-  shortDescription: "Prensa digital inkjet UV HD para etiquetas en bobina, con ancho de impresión de 230 mm, configuración CMYK con blanco y velocidad de 20 a 75 m/min.",
+  shortDescription: "Prensa digital inkjet UV HD para etiquetas en bobina, con ancho de impresión de 230 mm, configuración de cuatro o cinco colores y velocidad de 20 a 75 m/min.",
   longDescription: "La Flora J-230E es una prensa digital inkjet UV HD para la producción de etiquetas en bobina. Utiliza cabezales piezoeléctricos industriales de alta precisión, configuraciones de cuatro o cinco colores y resolución de 600 × 600 o 600 × 1200 dpi. Ofrece un ancho efectivo de impresión de 230 mm, trabaja con papel estucado, papel sintético y films autoadhesivos de PE, PET o PVC, y admite datos variables como códigos QR, códigos de barras, textos e imágenes. Puede evaluarse para convertidores e imprentas que necesitan producir etiquetas de alta calidad, múltiples referencias y tiradas flexibles en un equipo compacto.",
-  metaDescription: "Prensa digital inkjet UV Flora J-230E para etiquetas, CMYK con blanco, 230 mm de ancho y hasta 75 m/min.",
+  metaDescription: "Prensa digital inkjet UV Flora J-230E para etiquetas, con cuatro o cinco colores, 230 mm de ancho y hasta 75 m/min.",
   image: `${imageBase}/flora-j-230e.png`,
   video: "https://www.youtube.com/embed/XMxfzk-77Zk",
   videoHeading: "Video de la serie Flora J: muestra la J-350GT.",
@@ -78,7 +78,7 @@ export const equiposEtiquetas = [
   },
   {
   title: "Etiquetas con blanco",
-  text: "La configuración CMYK con blanco amplía las posibilidades sobre materiales transparentes, metalizados o de color.",
+  text: "La configuración con blanco, cuando se incorpora, amplía las posibilidades sobre materiales compatibles.",
   },
   {
   title: "Tiradas flexibles",
@@ -100,7 +100,7 @@ export const equiposEtiquetas = [
   },
   {
   title: "Configuración de color",
-  text: "Ofrece una configuración flexible de cuatro o cinco colores, con CMYK y blanco según la aplicación.",
+  text: "Ofrece configuraciones de cuatro o cinco colores; el blanco depende de la configuración elegida.",
   },
   {
   title: "Ancho y sustratos",
@@ -357,7 +357,7 @@ export const equiposEtiquetas = [
   },
   {
   title: "Compatibilidad de sustratos",
-  text: "Admite papel estucado, papel sintético y films de PE, PET y PVC con espesores de 0,06 a 0,35 mm.",
+  text: "Admite papel estucado, papel sintético y films de PE, PET y PVC. El folleto indica un espesor máximo de 0,35 mm; el mínimo debe confirmarse.",
   },
   {
   title: "Control avanzado del material",
@@ -375,6 +375,7 @@ export const equiposEtiquetas = [
   consultationNotes: [
   "Aplicación principal: etiquetas autoadhesivas, packaging flexible o producción combinada.",
   "Ancho, espesor y tipo de materiales que se procesarán.",
+  "Confirmar el espesor mínimo: el folleto indica 0,06 mm en la tabla general y 0,04 mm en la unidad desbobinadora.",
   "Necesidad de tinta blanca, datos variables o reproducción totalmente variable.",
   "Procesos requeridos de primer, flexografía, barniz, foil en frío o laminado.",
   "Diámetro de bobinas, volumen mensual y velocidad productiva esperada.",
@@ -477,6 +478,7 @@ export const equiposEtiquetas = [
   metaDescription: "Motores inkjet retrofit Monoprint y Colorprint para etiquetas, con impresión single-pass a un color o CMYK hasta 300 m/min.",
   image: `${imageBase}/retrofit-monoprint-colorprint-motor-impresion.webp`,
   video: "https://www.youtube.com/embed/5D3zmkktIOE",
+  videoHeading: "Video de referencia sobre motores de impresión Industrial Inkjet.",
   pdf: `${pdfBase}/Retrofit-Monoprint-y-Colorprint.pdf`,
   pageReady: true,
   featured: false,
@@ -619,7 +621,7 @@ export const equiposEtiquetas = [
   },
   {
   title: "Capacidad de trabajo",
-  text: "Admite etiquetas de hasta 380 mm de ancho y rollos de hasta 400 mm de diámetro.",
+  text: "Admite etiquetas de hasta 380 mm de ancho; confirmar el diámetro de bobina para la versión ofrecida.",
   },
   {
   title: "Archivos digitales de corte",
@@ -629,6 +631,7 @@ export const equiposEtiquetas = [
   consultationNotes: [
   "Tipo de material autoadhesivo y aplicación final de las etiquetas.",
   "Ancho de etiqueta, diámetro de bobina y diámetro del núcleo requerido.",
+  "Confirmar diámetro máximo de la bobina: documentos del fabricante indican 350 y 400 mm. El núcleo figura como 76 mm.",
   "Cantidad de diseños, tiradas y frecuencia de cambio de tareas.",
   "Necesidad de laminación, hendido, rebobinado y eliminación de residuos.",
   "Complejidad de los contornos y velocidad productiva esperada.",

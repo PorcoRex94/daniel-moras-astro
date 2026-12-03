@@ -11,25 +11,25 @@ export const sagaFc6290 = {
   brand: "Saga",
   family: "plotters-trimmers",
   subgroup: "plotters-corte",
-  shortDescription: "Mesa de corte con alimentación en rollo y cámara CCD para transferencias, vinilos y materiales gráficos.",
-  longDescription: "La Saga FC6290 es una mesa de corte con alimentación desde rollo para trabajos gráficos y transferencias textiles. Su cámara CCD permite reconocer marcas y códigos QR para el corte de contornos. Puede evaluarse para procesos de personalización, gráfica y terminación que utilicen materiales compatibles.",
-  metaDescription: "Saga FC6290: mesa de corte con alimentación en rollo, cámara CCD y área de corte de 640 × 880 mm.",
+  shortDescription: "Mesa de corte para materiales gráficos; denominación y características pendientes de confirmación.",
+  longDescription: "La Saga FC6290 se presenta como una solución de corte para trabajos gráficos y transferencias. El folleto disponible identifica el modelo SG-FC620900B01; falta confirmar su equivalencia con FC6290 antes de atribuirle sus características y formatos.",
+  metaDescription: "Saga FC6290: consultá por esta mesa de corte y confirmá su denominación y características.",
   image: `${imageBase}/daniel-moras-saga-fc6290.webp`,
+  imageAlt: "Imagen de referencia asociada a Saga FC6290; variante pendiente de confirmar",
   video: null,
   pdf: `${pdfBase}/daniel-moras-saga-fc6290.pdf`,
+  pdfLabel: "Folleto de SG-FC620900B01, pendiente de correspondencia",
+  pdfActionLabel: "Ver folleto de referencia",
   pageReady: true,
   featured: false,
   applications: [
-    { title: "Transferencias textiles", text: "Corte de contornos de transferencias DTF y materiales compatibles para personalización." },
-    { title: "Gráfica y señalización", text: "Procesamiento de vinilos, papel y films compatibles con el sistema de corte." },
+    { title: "Transferencias textiles", text: "Consultar la compatibilidad con transferencias y materiales de personalización." },
+    { title: "Gráfica y señalización", text: "Consultar los materiales y formatos compatibles con la versión ofrecida." },
   ],
   features: [
-    { title: "Área de corte", text: "Área declarada de 640 × 880 mm, con alimentación de rollos de hasta 600 mm de ancho." },
-    { title: "Registro óptico", text: "Cámara CCD para reconocer marcas y códigos QR." },
-    { title: "Velocidad y presión", text: "Velocidad máxima declarada de 700 mm/s y presión máxima de 750 gf." },
-    { title: "Conexiones", text: "Conectividad USB, LAN y Wi-Fi." },
+    { title: "Denominación pendiente", text: "El folleto identifica SG-FC620900B01. Confirmar que corresponde a la FC6290 y consultar su configuración antes de usar sus especificaciones." },
   ],
-  consultationNotes: ["Materiales y formatos a cortar.", "Producción estimada y flujo de trabajo requerido."],
+  consultationNotes: ["Materiales y formatos a cortar.", "Producción estimada y flujo de trabajo requerido.", "Confirmar denominación: el PDF identifica el modelo como SG-FC620900B01; verificar su equivalencia con FC6290."],
   relatedRubroLinks: ["comunicacionVisual", "textil"],
   order: 50,
 };
@@ -41,12 +41,12 @@ export const equiposComunicacionVisual = [
   { ...sagaSerieAsc, family: "plotters-trimmers", subgroup: "plotters-corte" },
   sagaFc6290,
   ...[
-    { id: "allwin-aw-3200d-uv", name: "Allwin AW-3200D UV", width: "3,20 m", heads: "Konica Minolta KM1024A, en tres filas", speed: "120 m²/h" },
-    { id: "allwin-aw-5300-uv", name: "Allwin AW-5300 UV", width: "5,30 m", heads: "Konica Minolta KM1024i o KM1024A, en cuatro filas", speed: "176 m²/h" },
+    { id: "allwin-aw-3200d-uv", name: "Allwin AW-3200D UV", width: "3,20 m", heads: "Konica Minolta KM1024A, en tres filas", speed: "120 m²/h", widthNote: "Material de hasta 3,20 m según la tabla técnica; consultar el ancho de impresión efectivo." },
+    { id: "allwin-aw-5300-uv", name: "Allwin AW-5300 UV", width: "5,30 m", heads: "Konica Minolta KM1024i o KM1024A, en cuatro filas", speed: "176 m²/h", widthNote: "Formato nominal de 5,30 m; la tabla técnica indica material de hasta 5,20 m. Consultar el ancho de impresión efectivo." },
   ].map((model) => ({
     id: model.id, name: model.name, brand: "Allwin", family: "impresion-uv", subgroup: "uv-rollo-a-rollo",
     shortDescription: `Impresora UV LED rollo a rollo de ${model.width} para gráfica doble faz.`,
-    longDescription: `La ${model.name} es una impresora UV LED de la serie AW, orientada a la producción de gráfica en rollo con impresión doble faz. Su ancho de ${model.width} permite evaluarla para trabajos de exhibición y señalización sobre materiales flexibles compatibles.`,
+    longDescription: `La ${model.name} es una impresora UV LED de la serie AW, orientada a la producción de gráfica en rollo con impresión doble faz. Su formato nominal de ${model.width} permite evaluarla para trabajos de exhibición y señalización sobre materiales flexibles compatibles.`,
     metaDescription: `${model.name}: impresión UV LED doble faz en rollo de ${model.width}.`,
     image: `${imageBase}/daniel-moras-${model.id}.webp`, video: "https://www.youtube.com/embed/K9vtNXJZ-ao", pdf: `${pdfBase}/daniel-moras-${model.id}.pdf`, pageReady: true, featured: false,
     applications: [
@@ -54,9 +54,9 @@ export const equiposComunicacionVisual = [
       { title: "Señalización y exhibición", text: "Trabajos en lona, vinilo y películas compatibles con impresión UV." },
     ],
     features: [
-      { title: "Ancho de impresión", text: `Hasta ${model.width}.` },
+      { title: "Formato y ancho de material", text: model.widthNote },
       { title: "Cabezales", text: model.heads + "." },
-      { title: "Productividad", text: `Hasta ${model.speed} según el modo de impresión y la configuración.` },
+      { title: "Productividad", text: `Hasta ${model.speed} en modo CMYK a una cara, según la configuración. Consultar la productividad a doble faz.` },
       { title: "Tecnología", text: "Impresión UV LED con capacidad doble faz." },
     ],
     consultationNotes: ["Materiales y ancho de los rollos.", "Configuración y productividad requeridas para impresión doble faz."],
@@ -76,7 +76,7 @@ export const equiposComunicacionVisual = [
     features: [
       { title: "Ancho de impresión", text: "Ancho máximo declarado de 6,60 m." },
       { title: "Cabezales y tintas", text: "Cabezales Konica Minolta KM1024A y configuración CMYK; blanco, barniz y colores claros disponibles según configuración." },
-      { title: "Productividad", text: "Hasta 235 m²/h en la configuración y modo de impresión indicados por el fabricante." },
+      { title: "Productividad", text: "Hasta 235 m²/h en configuración CMYK ×3 con seis filas de cabezales, según el PDF técnico." },
       { title: "Espesor", text: "Admite materiales de hasta 25 mm de espesor." },
     ],
     consultationNotes: ["Materiales, espesores y anchos de trabajo.", "Configuración de cabezales, colores y requisitos de instalación."],
@@ -85,21 +85,17 @@ export const equiposComunicacionVisual = [
   {
     id: "allwin-e5300-uv", name: "Allwin E5300 UV", brand: "Allwin",
     family: "impresion-uv", subgroup: "uv-rollo-a-rollo",
-    shortDescription: "Impresora UV LED rollo a rollo de 5,30 m para gráfica flexible de gran formato.",
-    longDescription: "La Allwin E5300 UV es una impresora rollo a rollo destinada a materiales flexibles de gran formato. Emplea curado UV LED y puede configurarse con cabezales Konica Minolta para producción de gráfica comercial sobre sustratos compatibles.",
-    metaDescription: "Allwin E5300 UV: impresión rollo a rollo de 5,30 m con curado UV LED.",
-    image: `${imageBase}/daniel-moras-allwin-e5300.webp`, video: null, pdf: null, pageReady: true, featured: false,
+    shortDescription: "Equipo Allwin E5300 UV: variante y características pendientes de confirmación.",
+    longDescription: "La denominación Allwin E5300 UV y sus características requieren confirmación de ISD. Antes de definir una aplicación o instalación, solicitá la ficha técnica específica de la versión ofrecida.",
+    metaDescription: "Consultá por la Allwin E5300 UV y confirmá la variante y sus especificaciones.",
+    image: `${imageBase}/daniel-moras-allwin-e5300.webp`, imageAlt: "Imagen de referencia asociada a Allwin E5300 UV; variante pendiente de confirmar", video: null, pdf: null, pageReady: true, featured: false,
     applications: [
-      { title: "Gráfica en rollo", text: "Impresión de lonas, vinilos y películas flexibles compatibles." },
-      { title: "Comunicación de gran formato", text: "Producción de piezas gráficas para señalización y exhibición." },
+      { title: "Comunicación visual", text: "Consultar la tecnología y los materiales compatibles con la versión disponible." },
     ],
     features: [
-      { title: "Ancho de impresión", text: "Hasta 5,30 m de ancho de impresión." },
-      { title: "Cabezales", text: "Configuraciones declaradas con 8 o 16 cabezales Konica Minolta KM1024A." },
-      { title: "Velocidad", text: "Hasta 212 m²/h en el modo y la configuración indicados por ISD." },
-      { title: "Tintas", text: "Curado UV LED y configuración CMYK con blanco." },
+      { title: "Ficha pendiente", text: "Confirmar el modelo exacto, la tecnología, el ancho y la configuración con su ficha técnica." },
     ],
-    consultationNotes: ["Materiales y ancho de los rollos.", "Configuración de cabezales, productividad y requisitos de instalación."],
+    consultationNotes: ["Materiales y ancho de los rollos.", "Confirmar con ISD la ficha técnica vigente, la configuración de cabezales y las condiciones de velocidad; no hay PDF específico asociado a esta ficha.", "Configuración de cabezales, productividad y requisitos de instalación."],
     relatedRubroLinks: ["comunicacionVisual"], order: 50,
   },
   {
@@ -117,9 +113,9 @@ export const equiposComunicacionVisual = [
       { title: "Ancho y espesor", text: "Ancho de impresión de hasta 3,30 m y materiales de hasta 50 mm de espesor." },
       { title: "Cabezales", text: "Alternativas de cabezales Konica Minolta KM1024A o Epson T3200 según configuración." },
       { title: "Tintas UV LED", text: "Configuraciones de 4 a 10 colores, con blanco y barniz opcionales." },
-      { title: "Automatización", text: "Carga y descarga automática disponibles como opción." },
+      { title: "Automatización", text: "Alimentación y rebobinado automáticos de material en rollo." },
     ],
-    consultationNotes: ["Tipo y espesor de materiales.", "Configuración de cabezales, tintas y automatización requerida."],
+    consultationNotes: ["Tipo y espesor de materiales.", "Configuración de cabezales, tintas y automatización requerida.", "Confirmar productividad: el folleto declara 438 m²/h en modo express y 199 m²/h en otra sección sin aclarar la configuración."],
     relatedRubroLinks: ["comunicacionVisual"], order: 50,
   },
   /* =======================================================
@@ -298,7 +294,7 @@ export const equiposComunicacionVisual = [
   family: "impresion-flexible",
   subgroup: "ecosolvente-solvente",
   shortDescription: "Impresora R2R de 3,20 metros para producción ecosolvente, a base de agua o por sublimación, disponible con 2, 4 u 8 cabezales Epson i3200.",
-  longDescription: "La Allwin EP3200 es una impresora rollo a rollo de gran formato orientada a comunicación visual y producción textil por sublimación. Está disponible en las configuraciones EP3202, EP3204 y EP3208, con 2, 4 u 8 cabezales Epson i3200, y admite tintas ecosolventes, a base de agua o de sublimación. Su capacidad de impresión de hasta 3,20 metros de ancho permite trabajar con vinilos, lonas, papeles, telas no tejidas y otros materiales flexibles en rollo. Además, incorpora un sistema de alimentación doble que permite imprimir simultáneamente dos rollos de hasta 1,27 metros cada uno, una función útil para aumentar la productividad en trabajos seriados. Por su rango de configuraciones, velocidad y ancho de trabajo, puede evaluarse en talleres gráficos, plantas de comunicación visual y empresas textiles con producciones medianas o altas.",
+  longDescription: "La Allwin EP3200 es una impresora rollo a rollo de gran formato orientada a comunicación visual y producción textil por sublimación. Está disponible en las configuraciones EP3202, EP3204 y EP3208, con 2, 4 u 8 cabezales Epson i3200, y admite tintas ecosolventes, a base de agua o de sublimación. Admite rollos de hasta 3,20 metros de ancho para trabajar con vinilos, lonas, papeles, telas no tejidas y otros materiales flexibles. Además, incorpora un sistema de alimentación doble que permite imprimir simultáneamente dos rollos de hasta 1,27 metros cada uno, una función útil para aumentar la productividad en trabajos seriados. Por su rango de configuraciones, velocidad y ancho de trabajo, puede evaluarse en talleres gráficos, plantas de comunicación visual y empresas textiles con producciones medianas o altas.",
   metaDescription: "Impresora Allwin EP3200 de 3,20 m con hasta 8 cabezales Epson i3200 para ecosolvente, base de agua y sublimación.",
   image: `${imageBase}/allwin-ep3208.webp`,
   video: null,
@@ -310,7 +306,7 @@ export const equiposComunicacionVisual = [
   applications: [
   {
   title: "Gráfica de gran formato",
-  text: "Permite producir piezas de comunicación visual sobre materiales flexibles con un ancho de impresión de hasta 3,20 metros.",
+  text: "Permite producir piezas de comunicación visual sobre materiales flexibles en rollos de hasta 3,20 metros de ancho.",
   },
   {
   title: "Impresión de lonas",
@@ -343,7 +339,7 @@ export const equiposComunicacionVisual = [
   text: "La EP3208 alcanza hasta 280 m²/h en 3 pasadas y 140 m²/h en 4 pasadas, según la configuración de trabajo.",
   },
   {
-  title: "Impresión de hasta 3,20 metros",
+  title: "Materiales de hasta 3,20 metros",
   text: "Permite trabajar con rollos de hasta 3,20 metros de ancho, 2 mm de espesor y 120 kg de peso.",
   },
   {
@@ -381,7 +377,7 @@ export const equiposComunicacionVisual = [
   family: "impresion-flexible",
   subgroup: "ecosolvente-solvente",
   shortDescription: "Impresoras R2R de 1,60 metros con 3 o 6 cabezales Epson i3200, configurables para ecosolvente, base de agua o sublimación y producción en hasta 6 colores.",
-  longDescription: "Las Allwin EP1603 y EP1606 son impresoras rollo a rollo de 1,60 metros orientadas a comunicación visual y producción textil por sublimación. La EP1603 incorpora 3 cabezales Epson i3200 y alcanza hasta 35 m²/h, mientras que la EP1606 utiliza 6 cabezales y llega hasta 70 m²/h, según el modo de impresión. Pueden configurarse con tintas ecosolventes, a base de agua o de sublimación y trabajar en CMYK o con una configuración de 6 colores que incorpora cian claro y magenta claro. Admiten vinilos, lonas, papeles, telas no tejidas y otros materiales flexibles en rollo. Sus sistemas de recuperación de boquillas, control anti-banding, calefacción en tres etapas y recolección automática están pensados para talleres gráficos y productores textiles que requieren mayor estabilidad, variedad cromática y continuidad de trabajo.",
+  longDescription: "Las Allwin EP1603 y EP1606 son impresoras rollo a rollo de 1,60 metros orientadas a comunicación visual y producción textil por sublimación. La EP1603 incorpora 3 cabezales Epson i3200 y alcanza hasta 35 m²/h, mientras que la EP1606 utiliza 6 cabezales y llega hasta 70 m²/h, según el modo de impresión. Pueden configurarse con tintas ecosolventes, a base de agua o de sublimación y trabajar con la configuración de 6 colores CMYK, cian claro y magenta claro. Admiten vinilos, lonas, papeles, telas no tejidas y otros materiales flexibles en rollo. Sus sistemas de recuperación de boquillas, control anti-banding, calefacción en tres etapas y recolección automática están pensados para talleres gráficos y productores textiles que requieren mayor estabilidad, variedad cromática y continuidad de trabajo.",
   metaDescription: "Allwin EP1603 y EP1606 de 1,60 m con 3 o 6 cabezales Epson i3200 para ecosolvente, base de agua y sublimación.",
   image: `${imageBase}/allwin-ep1606-impresora-r2r.webp`,
   video: "https://www.youtube.com/embed/ttFbYh2qAu0",
@@ -426,8 +422,8 @@ export const equiposComunicacionVisual = [
   text: "La EP1603 alcanza 35 m²/h en 3 pasadas, mientras que la EP1606 llega a 70 m²/h en el mismo modo de impresión.",
   },
   {
-  title: "Impresión CMYK o de 6 colores",
-  text: "Puede trabajar con CMYK o incorporar cian claro y magenta claro para completar una configuración de seis colores.",
+  title: "Impresión de 6 colores",
+  text: "Trabaja con CMYK, cian claro y magenta claro, según el folleto de la serie.",
   },
   {
   title: "Resolución de hasta 2400 dpi",
@@ -449,7 +445,7 @@ export const equiposComunicacionVisual = [
   consultationNotes: [
   "Modelo requerido: EP1603 con 3 cabezales o EP1606 con 6 cabezales.",
   "Tipo de tinta y aplicación principal: ecosolvente, base de agua o sublimación.",
-  "Necesidad de trabajar en CMYK o con configuración de seis colores.",
+  "Configuración cromática necesaria y disponibilidad para cada aplicación.",
   "Materiales, ancho, espesor y peso de los rollos a utilizar.",
   "Volumen mensual y velocidad de producción esperada.",
   "Software RIP, espacio y condiciones ambientales disponibles para la instalación.",
@@ -1053,74 +1049,28 @@ export const equiposComunicacionVisual = [
   name: "Flora X33S UV",
   brand: "Flora",
   family: "impresion-uv",
-  subgroup: "uv-cama-plana",
-  shortDescription: "Impresora UV rollo a rollo de 3,30 metros, con tintas de 4 o 6 colores más blanco y velocidades de hasta 140 m²/h.",
-  longDescription: "La Flora X33S UV es una impresora UV rollo a rollo de 3,30 metros orientada a la producción de comunicación visual en materiales flexibles. Trabaja con lámparas LED UV, configuraciones de 4 o 6 colores más blanco y tecnología de gota variable en escala de grises. Admite materiales de hasta 3,35 metros de ancho, incluyendo vinilo, lona, papel sintético, film flexible, papel tapiz y otros sustratos compatibles en rollo. Sus modos de impresión permiten equilibrar velocidad y calidad, con una productividad informada de hasta 140 m²/h. El sistema de alimentación puede trabajar con uno o dos rollos y combina control de tensión, presión negativa, protección anticolisión y refrigeración de la plataforma para sostener una operación estable en plantas gráficas de mediana y alta producción.",
-  metaDescription: "Impresora UV R2R Flora X33S de 3,30 m, con blanco, gota variable y velocidad de hasta 140 m²/h para materiales flexibles.",
+  subgroup: "uv-rollo-a-rollo",
+  shortDescription: "Flora X33S UV: variante y especificaciones pendientes de confirmación.",
+  longDescription: "La documentación disponible identifica el equipo como X33UV. Es necesario confirmar que corresponde a la Flora X33S UV ofrecida antes de atribuirle sus prestaciones y aplicaciones.",
+  metaDescription: "Consultá por la Flora X33S UV y confirmá la variante y sus especificaciones.",
   image: `${imageBase}/flora-x33s-uv-impresora.webp`,
+  imageAlt: "Imagen de referencia asociada a Flora X33S UV; variante pendiente de confirmar",
   video: null,
   pdf: `${pdfBase}/Flora-X33S-UV.pdf`,
+  pdfLabel: "Folleto X33UV, pendiente de correspondencia",
+  pdfActionLabel: "Ver folleto de referencia",
   pageReady: true,
   featured: false,
   featuredLabel: "Equipo destacado",
   featuredText: "",
   applications: [
-  {
-  title: "Gráfica sobre vinilo",
-  text: "Permite producir piezas de comunicación visual, decoración y señalización sobre vinilos flexibles compatibles con tinta UV.",
-  },
-  {
-  title: "Lonas y banners",
-  text: "Puede utilizarse para cartelería, publicidad y gráficos de gran formato sobre lonas y otros materiales flexibles en rollo.",
-  },
-  {
-  title: "Papeles tapiz y revestimientos",
-  text: "Resulta útil para imprimir diseños decorativos sobre papeles tapiz, wallcoverings y materiales similares.",
-  },
-  {
-  title: "Films flexibles",
-  text: "Admite films, papeles sintéticos y otros sustratos flexibles compatibles con impresión UV LED.",
-  },
-  {
-  title: "Impresión con tinta blanca",
-  text: "La configuración con blanco permite trabajar sobre materiales transparentes, coloreados u oscuros, según la aplicación.",
-  },
-  {
-  title: "Producción con doble rollo",
-  text: "El sistema de alimentación admite configuraciones de uno o dos rollos para optimizar trabajos seriados sobre materiales de menor ancho.",
-  },
+  { title: "Comunicación visual", text: "Consultar las aplicaciones y los materiales compatibles con la versión disponible." },
   ],
   features: [
-  {
-  title: "Ancho de material de hasta 3,35 metros",
-  text: "Permite trabajar con medios flexibles en rollo de hasta 3350 mm de ancho y rollos de hasta 400 mm de diámetro.",
-  },
-  {
-  title: "Velocidad de hasta 140 m²/h",
-  text: "Ofrece velocidades informadas de 140 m²/h en 4 pasadas, 92 m²/h en 6 pasadas y 70 m²/h en 8 pasadas.",
-  },
-  {
-  title: "Configuración de color flexible",
-  text: "Puede trabajar con 4 o 6 colores más blanco y admite distintos modos de impresión multicapa.",
-  },
-  {
-  title: "Gota variable en escala de grises",
-  text: "Utiliza tecnología de gota variable de 6 a 18 pl y ofrece resolución de impresión de hasta 1440 dpi.",
-  },
-  {
-  title: "Curado LED UV",
-  text: "Integra lámparas LED UV con sistema dinámico de curado para acompañar diferentes velocidades y materiales.",
-  },
-  {
-  title: "Alimentación de uno o dos rollos",
-  text: "Incluye modos de alimentación simple o doble, control de torque y sincronización para mantener la tensión del material.",
-  },
-  {
-  title: "Control y protección del proceso",
-  text: "Incorpora sistema anticolisión, amortiguación hidráulica, presión negativa ajustable, control antiestático y refrigeración de la plataforma.",
-  },
+  { title: "Ficha pendiente", text: "El folleto de referencia corresponde a X33UV; confirmar su equivalencia con X33S UV y la configuración ofrecida." },
   ],
   consultationNotes: [
+  "Confirmar que el folleto X33UV y sus especificaciones correspondan a la versión X33S ofrecida.",
   "Tipo, ancho y diámetro de los materiales flexibles a utilizar.",
   "Necesidad de trabajar con tinta blanca y modos de impresión multicapa.",
   "Volumen mensual y velocidad de producción requerida.",
@@ -1137,12 +1087,14 @@ export const equiposComunicacionVisual = [
   brand: "Flora",
   family: "impresion-uv",
   subgroup: "uv-cama-plana",
-  shortDescription: "Impresora UV cama plana de 254 × 130 cm, configurable con cabezales EP o G6 y tintas CMYK, blanco y barniz.",
-  longDescription: "La Flora X2512EP Pro es una impresora UV cama plana orientada a comunicación visual, decoración y personalización de materiales rígidos. Ofrece un área máxima de impresión de 254 × 130 cm y admite piezas de hasta 100 mm de espesor, con detección automática del material y ajuste de altura del carro. Puede configurarse con cabezales EP o G6 en disposiciones de dos o tres filas, alcanzando hasta 82 m²/h según la configuración seleccionada. Su sistema de impresión admite CMYK, tinta blanca y barniz, incluyendo producción multicapa en una sola operación. Puede trabajar sobre madera, aluminio, PVC, vidrio, cerámica, acrílico, cartón, cuero y otros materiales compatibles, por lo que resulta adecuada para empresas que producen cartelería rígida, paneles decorativos, piezas promocionales y aplicaciones personalizadas.",
-  metaDescription: "Impresora UV Flora X2512EP Pro de 254 × 130 cm, con blanco, barniz, impresión multicapa y configuraciones EP o G6.",
+  shortDescription: "Impresora UV cama plana de 254 × 130 cm, con opciones de cabezales y tintas; confirmar la variante.",
+  longDescription: "La Flora X2512EP Pro es una impresora UV cama plana orientada a comunicación visual, decoración y personalización de materiales rígidos. El folleto menciona también X2512S; confirmar la correspondencia de las funciones con la variante ofrecida. Ofrece un área máxima de impresión de 254 × 130 cm y admite piezas de hasta 100 mm de espesor, con detección automática del material y ajuste de altura del carro. Puede configurarse con cabezales EP o G6 en disposiciones de dos o tres filas, alcanzando hasta 82 m²/h según la configuración seleccionada. Admite opciones de tinta blanca, barniz y producción multicapa; confirmar su disponibilidad para la versión seleccionada. Puede trabajar sobre madera, aluminio, PVC, vidrio, cerámica, acrílico, cartón, cuero y otros materiales compatibles, por lo que resulta adecuada para empresas que producen cartelería rígida, paneles decorativos, piezas promocionales y aplicaciones personalizadas.",
+  metaDescription: "Impresora UV Flora X2512EP Pro de 254 × 130 cm; consultar variantes, opciones de tinta y configuración.",
   image: `${imageBase}/X2512EP-Pro.webp`,
   video: "https://www.youtube.com/embed/pCz863sPmWY",
   pdf: `${pdfBase}/X2512Pro-EP.pdf`,
+  pdfLabel: "Folleto de serie, confirmar variante",
+  pdfActionLabel: "Ver folleto de referencia",
   pageReady: true,
   featured: false,
   featuredLabel: "Equipo destacado",
@@ -1158,7 +1110,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Impresión con tinta blanca",
-  text: "La tinta blanca permite trabajar sobre materiales transparentes, coloreados u oscuros y generar fondos cubritivos.",
+  text: "La tinta blanca, según configuración, permite trabajar sobre materiales transparentes, coloreados u oscuros y generar fondos cubritivos.",
   },
   {
   title: "Acabados con barniz",
@@ -1196,7 +1148,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Gestión de tinta blanca",
-  text: "Incorpora recirculación de tinta blanca y sistemas independientes de presión negativa para estabilizar el suministro.",
+  text: "Consultar la recirculación de tinta blanca y el sistema de presión negativa según la configuración ofrecida.",
   },
   {
   title: "Control y protección del material",
@@ -1206,6 +1158,7 @@ export const equiposComunicacionVisual = [
   consultationNotes: [
   "Tipo, dimensiones y espesor de los materiales rígidos a imprimir.",
   "Configuración de cabezales EP o G6 requerida.",
+  "Confirmar la denominación de la versión: el folleto se titula X2512Pro/EP/G6 y también menciona X2512S en la descripción.",
   "Necesidad de utilizar tinta blanca, barniz e impresión multicapa.",
   "Volumen mensual y velocidad de producción esperada.",
   "Nivel de detalle y calidad requerido para cada aplicación.",
@@ -1264,7 +1217,7 @@ export const equiposComunicacionVisual = [
   features: [
   {
   title: "Producción de hasta 145 m²/h",
-  text: "La configuración CMYK con cuatro filas de cabezales alcanza una productividad informada de hasta 145 m²/h.",
+  text: "La configuración CMYK ×3 con cuatro filas de cabezales alcanza una productividad informada de hasta 145 m²/h.",
   },
   {
   title: "Hasta 24 cabezales KM1024A",
@@ -1347,7 +1300,7 @@ export const equiposComunicacionVisual = [
   features: [
   {
   title: "Producción de hasta 105 m²/h",
-  text: "Ofrece modos informados de 105 m²/h en Express, 97 m²/h en Producción y 67 m²/h en Calidad.",
+  text: "En configuración CMYK ×3, informa 105 m²/h en Express, 97 m²/h en Producción y 67 m²/h en Calidad.",
   },
   {
   title: "Cabezales KM1024A",
@@ -1376,6 +1329,7 @@ export const equiposComunicacionVisual = [
   ],
   consultationNotes: [
   "Tipo de producción prevista: placas rígidas, materiales en rollo o flujo mixto.",
+  "Confirmar el máximo de cabezales: el folleto indica 24 en portada y 28 en la tabla técnica.",
   "Dimensiones, espesor y composición de los sustratos a imprimir.",
   "Configuración de cabezales requerida según velocidad y volumen mensual.",
   "Necesidad de tinta blanca, barniz y colores claros.",
@@ -1416,7 +1370,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Colores especiales",
-  text: "Puede configurarse con magenta flúo, amarillo flúo, naranja, verde, violeta y rojo para aplicaciones que requieran una gama ampliada.",
+  text: "Puede configurarse con magenta flúo, amarillo flúo, naranja, verde y rojo para aplicaciones que requieran una gama ampliada.",
   },
   {
   title: "Aplicaciones backlight",
@@ -1645,9 +1599,9 @@ export const equiposComunicacionVisual = [
   brand: "Allwin",
   family: "impresion-uv",
   subgroup: "uv-rollo-a-rollo",
-  shortDescription: "Impresora UV rollo a rollo de 3,20 metros con hasta 3 cabezales Konica Minolta KM9888H, preparada para producción sobre materiales flexibles.",
-  longDescription: "La Allwin C3200 UV Pro es una impresora UV rollo a rollo de 3,20 metros orientada a comunicación visual y producción sobre materiales flexibles. Puede configurarse con hasta 3 cabezales industriales Konica Minolta KM9888H de 5 pl y alcanzar velocidades de hasta 35 m²/h. Trabaja con tintas UV LED en CMYK y blanco opcional, sobre lona, vinilo, papel, películas blandas, PVC, PP, PE y otros sustratos compatibles. Su sistema de alimentación con tensión constante, la distribución uniforme de los rodillos de presión y el suministro continuo de tinta por presión negativa están diseñados para mantener un avance estable del material. Además, admite la impresión simultánea de dos rollos, una función útil para talleres gráficos que producen tiradas cortas, trabajos personalizados y aplicaciones de diferentes anchos.",
-  metaDescription: "Impresora UV R2R Allwin C3200 UV Pro de 3,20 m, con hasta 3 cabezales KM9888H, blanco opcional e impresión de doble rollo.",
+  shortDescription: "Impresora UV rollo a rollo de 3,20 metros con 4 a 8 cabezales Konica Minolta y hasta 90 m²/h.",
+  longDescription: "La Allwin C3200 UV Pro es una impresora UV rollo a rollo de 3,20 metros orientada a comunicación visual y producción sobre materiales flexibles. Puede configurarse con 4 a 8 cabezales Konica Minolta KM1024i o KM1024A y alcanzar velocidades de hasta 90 m²/h. Trabaja con tintas UV LED en configuraciones CMYK con blanco o con colores claros, sobre lona, vinilo, papel, películas blandas, PVC, PP, PE y otros sustratos compatibles. Su plataforma refrigerada por agua, los rodillos de presión y el suministro continuo de tinta por presión negativa acompañan la producción. Admite además la impresión simultánea de dos rollos.",
+  metaDescription: "Impresora UV R2R Allwin C3200 UV Pro de 3,20 m, con 4 a 8 cabezales Konica Minolta y doble rollo.",
   image: `${imageBase}/impresora-r2r-allwin-c320-uv-pro.webp`,
   video: "https://www.youtube.com/embed/50QMKyZDW9M",
   pdf: `${pdfBase}/Allwin-C3200-UV-PRO.pdf`,
@@ -1666,7 +1620,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Películas flexibles",
-  text: "El sistema de tensión constante está preparado para trabajar con films blandos y otros materiales sensibles al avance.",
+  text: "La plataforma refrigerada por agua está preparada para trabajar con films blandos y otros materiales sensibles al calor.",
   },
   {
   title: "Impresión con tinta blanca",
@@ -1683,24 +1637,24 @@ export const equiposComunicacionVisual = [
   ],
   features: [
   {
-  title: "Hasta 3 cabezales KM9888H",
-  text: "Puede configurarse con hasta 3 cabezales Konica Minolta KM9888H de 5 pl, 1776 boquillas y resolución física de 600 dpi.",
+  title: "De 4 a 8 cabezales Konica Minolta",
+  text: "Puede configurarse con cabezales KM1024i de 6 o 13 pl, o KM1024A; consultar otras configuraciones.",
   },
   {
-  title: "Velocidad de hasta 35 m²/h",
-  text: "La ficha informa una productividad máxima de hasta 35 m²/h, según la configuración y el modo de impresión.",
+  title: "Velocidad de hasta 90 m²/h",
+  text: "La ficha informa una productividad de hasta 90 m²/h con cabezales KM1024A; consultar condiciones y configuración.",
   },
   {
   title: "Ancho de impresión de 3,20 metros",
   text: "Permite trabajar con materiales flexibles sobre un ancho máximo de impresión de 3,20 metros.",
   },
   {
-  title: "Resolución de hasta 2400 dpi",
-  text: "Ofrece modos de impresión de 1200 y 2400 dpi.",
+  title: "Resolución de hasta 2160 dpi",
+  text: "Ofrece modos de impresión de 1440 y 2160 dpi.",
   },
   {
-  title: "Alimentación con tensión constante",
-  text: "El sistema mantiene un avance uniforme en lonas frontlit, backlit, films flexibles y otros sustratos en rollo.",
+  title: "Plataforma refrigerada por agua",
+  text: "La refrigeración ayuda a mantener estables los films y otros materiales sensibles al calor.",
   },
   {
   title: "Suministro continuo por presión negativa",
@@ -1728,9 +1682,9 @@ export const equiposComunicacionVisual = [
   brand: "Allwin",
   family: "impresion-uv",
   subgroup: "uv-rollo-a-rollo",
-  shortDescription: "Impresora UV rollo a rollo de 3,20 metros con hasta 3 cabezales Konica Minolta KM9888H, diseñada para materiales flexibles y producción de doble rollo.",
-  longDescription: "La Allwin C3200 UV es una impresora UV rollo a rollo de 3,20 metros orientada a comunicación visual sobre materiales flexibles. Puede incorporar hasta 3 cabezales industriales Konica Minolta KM9888H de 5 pl y alcanzar una velocidad de hasta 35 m²/h. Trabaja con tinta UV LED en configuración CMYK o CMYK más blanco y admite lona, vinilo, papel, películas blandas, PVC, PP, PE y otros sustratos compatibles. Su sistema de alimentación con tensión constante, los rodillos de presión distribuidos de forma uniforme y el suministro continuo de tinta por presión negativa están diseñados para mantener un avance estable. Además, permite imprimir dos bobinas simultáneamente, una función útil para talleres que producen trabajos seriados, tiradas cortas y piezas personalizadas de distintos anchos.",
-  metaDescription: "Impresora UV R2R Allwin C3200 de 3,20 m con hasta 3 cabezales KM9888H, tinta blanca opcional e impresión de doble rollo.",
+  shortDescription: "Impresora UV rollo a rollo de 3,20 metros para materiales flexibles; consultar la configuración de cabezales y productividad.",
+  longDescription: "La Allwin C3200 UV es una impresora UV rollo a rollo de 3,20 metros orientada a comunicación visual sobre materiales flexibles. El folleto indica hasta tres cabezales y 35 m²/h; la página de ISD informa hasta cuatro y 114 m²/h en cuatro pasadas. Confirmar la configuración ofrecida antes de comparar productividad. Trabaja con tinta UV LED en configuración CMYK o CMYK más blanco y admite lona, vinilo, papel, películas blandas, PVC, PP, PE y otros sustratos compatibles. Su sistema de alimentación con tensión constante, los rodillos de presión distribuidos de forma uniforme y el suministro continuo de tinta por presión negativa están diseñados para mantener un avance estable. Además, permite imprimir dos bobinas simultáneamente, una función útil para talleres que producen trabajos seriados, tiradas cortas y piezas personalizadas de distintos anchos.",
+  metaDescription: "Impresora UV R2R Allwin C3200 de 3,20 m, tinta blanca opcional e impresión de doble rollo; consultar configuración.",
   image: `${imageBase}/allwin-c3200uv-r2r-plotter.webp`,
   video: "https://www.youtube.com/embed/-gYyjivJtg8",
   pdf: `${pdfBase}/Allwin-C3200-UV.pdf`,
@@ -1766,12 +1720,12 @@ export const equiposComunicacionVisual = [
   ],
   features: [
   {
-  title: "Hasta 3 cabezales KM9888H",
-  text: "Puede configurarse con hasta 3 cabezales Konica Minolta KM9888H de 5 pl, 1776 boquillas y resolución física de 600 dpi.",
+  title: "Cabezales KM9888H",
+  text: "El folleto indica hasta 3 cabezales y la página de ISD hasta 4; confirmar la configuración ofrecida.",
   },
   {
-  title: "Velocidad de hasta 35 m²/h",
-  text: "La ficha informa una productividad máxima de hasta 35 m²/h, según la configuración y el modo seleccionado.",
+  title: "Productividad según configuración",
+  text: "El folleto indica hasta 35 m²/h; la página de ISD informa hasta 114 m²/h a cuatro pasadas. Confirmar la versión y sus modos.",
   },
   {
   title: "Ancho de impresión de 3,20 metros",
@@ -1797,6 +1751,7 @@ export const equiposComunicacionVisual = [
   consultationNotes: [
   "Tipos, anchos y características de los materiales flexibles a imprimir.",
   "Necesidad de tinta blanca para sustratos transparentes, coloreados u oscuros.",
+  "La ficha técnica indica hasta 3 cabezales y 35 m²/h; la página actual de ISD informa hasta 4 cabezales y 114 m²/h. Confirmar configuración y productividad vigentes.",
   "Interés en trabajar con uno o dos rollos simultáneamente.",
   "Volumen mensual, velocidad y resolución requeridos.",
   "Software RIP disponible dentro del flujo de producción.",
@@ -1844,7 +1799,7 @@ export const equiposComunicacionVisual = [
   },
   {
   title: "Colores especiales",
-  text: "Admite configuraciones opcionales con magenta flúo, amarillo flúo, naranja, verde, violeta y rojo.",
+  text: "Admite configuraciones opcionales con magenta flúo, amarillo flúo, naranja, verde y rojo.",
   },
   ],
   features: [
@@ -2485,9 +2440,9 @@ export const equiposComunicacionVisual = [
   brand: "Kartech",
   family: "corte-digital",
   subgroup: "prototipado-corte",
-  shortDescription: "Sistema de corte industrial con transmisión por cremallera, áreas de hasta 3200 × 3000 mm y versiones reforzadas para materiales de hasta 120 mm.",
+  shortDescription: "Sistema de corte industrial con transmisión por cremallera, formatos de hasta 2500 × 4000 mm o 3200 × 3000 mm y versiones reforzadas para materiales de hasta 120 mm.",
   longDescription: "La Kartech Serie GK es una línea de mesas de corte industrial desarrollada para procesar materiales gruesos, rígidos y de gran formato. A diferencia de los sistemas de transmisión por correa, utiliza engranaje y cremallera para mejorar la velocidad de desplazamiento, la estabilidad en recorridos largos y la resistencia mecánica en trabajos intensivos. Está disponible en formatos de 1600 × 2500 mm, 2500 × 4000 mm y 3200 × 3000 mm, con versiones estándar para espesores de hasta 50 mm y versiones H con eje Z reforzado para materiales de hasta 120 mm. Puede incorporar cuchilla de arrastre, herramienta oscilante, fresador, medio corte, corte en V, herramienta circular, rueda de hendido y sensor de altura. Por su configuración, puede evaluarse en comunicación visual, prototipado, packaging, fabricación de paneles y procesamiento de MDF, Dibond, PVC rígido, acrílico, materiales compuestos y placas técnicas.",
-  metaDescription: "Mesa de corte industrial Kartech Serie GK con transmisión por cremallera, áreas de hasta 3200 × 3000 mm y espesores de hasta 120 mm.",
+  metaDescription: "Mesa de corte industrial Kartech Serie GK con transmisión por cremallera, formatos de hasta 2500 × 4000 mm o 3200 × 3000 mm y espesores de hasta 120 mm.",
   image: `${imageBase}/sistema-corte-kartech-serie-gk.webp`,
   video: "https://www.youtube.com/embed/asiB0_u3IQ8",
   pdf: `${pdfBase}/Kartech-Serie-GK.pdf`,
@@ -2531,7 +2486,7 @@ export const equiposComunicacionVisual = [
   text: "La serie incluye los modelos GK-1625, GK-1625H, GK-2540, GK-2540H, GK-3230 y GK-3230H.",
   },
   {
-  title: "Áreas de hasta 3200 × 3000 mm",
+  title: "Formatos de trabajo",
   text: "Está disponible con superficies de corte de 1600 × 2500, 2500 × 4000 y 3200 × 3000 mm.",
   },
   {
@@ -3243,13 +3198,13 @@ export const equiposComunicacionVisual = [
   },
   {
   id: "saga-sg-sc30ii-pro",
-  name: "Saga SG-SC30II Pro",
+  name: "Saga SG-SC30II Pro+",
   brand: "Saga",
   family: "plotters-trimmers",
   subgroup: "plotters-corte",
   shortDescription: "Plotter de corte por hojas A3+ con cámara CCD, lectura de códigos QR, doble cabezal y alimentación automática de hasta 100 hojas.",
-  longDescription: "El Saga SG-SC30II Pro es un plotter de corte por hojas compacto, orientado a etiquetas, papelería, packaging y producción gráfica personalizada. Trabaja con hojas de hasta 330 × 483 mm y ofrece un área efectiva de corte de hasta 325 × 473 mm. Incorpora dos cabezales y tres herramientas para realizar medio corte, corte completo, corte en puntos, hendido y dibujo. Su cámara CCD permite reconocer marcas tradicionales y códigos QR, mientras que la alimentación automática por fricción admite hasta 100 hojas según el gramaje. Puede procesar cartón, papeles especiales, vinilos, PVC, PET y otros materiales compatibles. Por su formato de escritorio, velocidad de hasta 1500 mm/s y conectividad mediante USB, Disco U, WLAN y Wi-Fi, resulta adecuado para imprentas digitales, talleres de etiquetas y emprendimientos que necesitan producir series cortas o variables sin troqueles físicos.",
-  metaDescription: "Plotter Saga SG-SC30II Pro A3+ con cámara CCD, código QR, doble cabezal, hasta 100 hojas y velocidad de 1500 mm/s.",
+  longDescription: "El Saga SG-SC30II Pro+ es un plotter de corte por hojas compacto, orientado a etiquetas, papelería, packaging y producción gráfica personalizada. Trabaja con hojas de hasta 330 × 483 mm y ofrece un área efectiva de corte de hasta 325 × 473 mm. Incorpora dos cabezales y tres herramientas para realizar medio corte, corte completo, corte en puntos, hendido y dibujo. Su cámara CCD permite reconocer marcas tradicionales y códigos QR, mientras que la alimentación automática por fricción admite hasta 100 hojas según el gramaje. Puede procesar cartón, papeles especiales, vinilos, PVC, PET y otros materiales compatibles. Por su formato de escritorio, velocidad de hasta 1500 mm/s y conectividad mediante USB, Disco U, WLAN y Wi-Fi, resulta adecuado para imprentas digitales, talleres de etiquetas y emprendimientos que necesitan producir series cortas o variables sin troqueles físicos.",
+  metaDescription: "Plotter Saga SG-SC30II Pro+ A3+ con cámara CCD, código QR, doble cabezal, hasta 100 hojas y velocidad de 1500 mm/s.",
   image: `${imageBase}/saga-sg-sc30ii-pro-plotter-corte.webp`,
   video: "https://www.youtube.com/embed/JmWPnVBaEBI",
   pdf: `${pdfBase}/Saga-SG-SC30II-PRO.pdf`,

@@ -38,12 +38,10 @@ const selectedRelated = (equipo.relatedEquipmentIds ?? [])
   .filter((item) => item?.pageReady);
 const relatedEquipment = selectedRelated.length ? selectedRelated : getEquiposRelacionados(equipo, 3);
 
-// Hay dos fichas del mismo retrofit: distinguir la variante de etiquetas en SEO.
-const titleContext = equipo.id === "retrofit-monoprint-colorprint-etiquetas" ? " para etiquetas" : "";
 const brandSuffix = equipo.name.toLocaleLowerCase("es").includes(equipo.brand.toLocaleLowerCase("es"))
   ? ""
   : ` | ${equipo.brand}`;
-const title = `${equipo.name}${titleContext}${brandSuffix} | Daniel Moras`;
+const title = `${equipo.name}${brandSuffix} | Daniel Moras`;
 
 const description =
   equipo.metaDescription ??
@@ -144,7 +142,7 @@ const contactHref = `/?equipo=${encodeURIComponent(equipo.name)}#contacto`;
 
             <div class="equipo-product-hero__actions">
               <a href={contactHref} class="equipo-button equipo-button--primary">
-                Consultar por este equipo
+                {equipo.contactActionLabel ?? "Consultar por este equipo"}
               </a>
 
               {

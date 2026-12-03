@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "validate:equipos": "node scripts/validate-equipos.mjs",
+    "validate:publicacion-equipos": "node scripts/validate-publicacion-equipos.mjs",
     "validate:contact": "node scripts/validate-contact-form.mjs",
     "validate:contact:markup": "node scripts/validate-contact-markup.mjs",
     "validate:contact:php": "node hosting/contact-endpoint/tests/php-test.mjs",

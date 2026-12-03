@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/rubros.css";
+import "../../styles/rubro-pilot.css";
 import "../../styles/equipos-catalog.css";
-import { equiposCatalogo, getDestinoCatalogo } from "../../data/equiposCatalogo";
+import { equiposBusqueda, equiposCatalogo } from "../../data/equiposCatalogo";
 import { rubrosEquipos } from "../../data/categoriasEquipos";
 
 const title = "Equipos de impresión, corte y finishing | Daniel Moras";
@@ -13,23 +15,24 @@ const rubroOptions = Object.values(rubrosEquipos);
 
 const categoryOptions = [
   ...new Map(
-    equiposCatalogo.map((equipo) => [
-      equipo.categoryId,
+    equiposBusqueda.flatMap((equipo) => equipo.contextos).map((contexto) => [
+      contexto.categoryId,
       {
-        id: equipo.categoryId,
-        label: equipo.category,
+        id: contexto.categoryId,
+        label: contexto.category,
       },
     ]),
   ).values(),
 ].sort((a, b) => a.label.localeCompare(b.label, "es"));
 
-const brandOptions = [...new Set(equiposCatalogo.map((equipo) => equipo.brand))].sort(
+const brandOptions = [...new Set(equiposBusqueda.map((equipo) => equipo.brand))].sort(
   (a, b) => a.localeCompare(b, "es"),
 );
 
 const technologyOptions = [
-  ...new Set(equiposCatalogo.map((equipo) => equipo.technology)),
+  ...new Set(equiposBusqueda.flatMap((equipo) => equipo.contextos.map((contexto) => contexto.technology))),
 ].sort((a, b) => a.localeCompare(b, "es"));
+const serieDestacada = equiposCatalogo.find((equipo) => equipo.id === "diji-serie-epa3-plus");
 ---
 
 <BaseLayout
@@ -37,19 +40,15 @@ const technologyOptions = [
   description={description}
   image="/images/og-daniel-moras.webp"
 >
-  <main class="equipos-page">
-    <section class="equipos-hero">
-      <div class="equipos-hero__inner">
-        <p class="equipos-eyebrow">Catálogo de equipos</p>
-
-        <h1>
-          Tecnología organizada según el proceso de producción.
-        </h1>
-
-        <p>
-          Explorá equipos de impresión, corte, troquelado y terminación según
-          rubro, categoría, marca y tecnología.
-        </p>
+  <main class="equipos-page rubro-page--pilot">
+    <section class="rubro-hero" style='--rubro-hero-image: url("/images/hero/home-hero-bg.webp")'>
+      <div class="rubro-hero__inner">
+        <div class="rubro-hero__content">
+          <nav class="rubro-breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><strong>Equipos</strong></nav>
+          <p class="rubro-eyebrow rubro-hero__eyebrow">Catálogo de equipos</p>
+          <h1>Tecnología organizada según el proceso de producción.</h1>
+          <p class="rubro-hero__description">Explorá equipos de impresión, corte, troquelado y terminación según rubro, categoría, marca y tecnología.</p>
+        </div>
       </div>
     </section>
 
@@ -63,14 +62,18 @@ const technologyOptions = [
             </div>
 
             <p class="equipos-filters__count" aria-live="polite">
-              <strong data-results-count>{equiposCatalogo.length}</strong>
+              <strong data-results-count>{equiposBusqueda.length}</strong>
               <span data-results-label>
-                {equiposCatalogo.length === 1 ? "equipo encontrado" : "equipos encontrados"}
+                {equiposBusqueda.length === 1 ? "equipo encontrado" : "equipos encontrados"}
               </span>
             </p>
           </div>
 
           <form class="equipos-filters__form" data-equipment-filters>
+            <div class="equipos-filter-field">
+              <label for="filter-search">Buscar equipo</label>
+              <div class="equipos-filter-field__control equipos-filter-field__control--search"><input id="filter-search" name="q" type="search" placeholder="Nombre o modelo" /></div>
+            </div>
             <div class="equipos-filter-field">
               <label for="filter-rubro">Rubro</label>
 
@@ -120,7 +123,7 @@ const technologyOptions = [
             </div>
 
             <div class="equipos-filter-field">
-              <label for="filter-technology">Tecnología</label>
+              <label for="filter-technology">Tecnología o proceso</label>
 
               <div class="equipos-filter-field__control">
                 <select id="filter-technology" name="technology">
@@ -164,8 +167,8 @@ const technologyOptions = [
 
         <div class="equipos-grid" data-equipment-grid>
           {
-            equiposCatalogo.map((equipo) => {
-              const destination = getDestinoCatalogo(equipo);
+            equiposBusqueda.map((equipo) => {
+              const destination = equipo.destino;
 
               return (
                 <article
@@ -175,7 +178,9 @@ const technologyOptions = [
                   data-category={equipo.categoryId}
                   data-brand={equipo.brand}
                   data-technology={equipo.technology}
+                  data-contexts={JSON.stringify(equipo.contextos)}
                   data-video={equipo.hasVideo ? "true" : "false"}
+                  data-name={equipo.name}
                 >
                   <a
                     href={destination.href}
@@ -185,7 +190,7 @@ const technologyOptions = [
                   <div class="equipo-card__image">
                     <img
                       src={equipo.image}
-                      alt={equipo.name}
+                      alt={equipo.imageAlt}
                       loading="lazy"
                       decoding="async"
                     />
@@ -194,7 +199,7 @@ const technologyOptions = [
 
                   <div class="equipo-card__content">
                     <div class="equipo-card__meta">
-                      <span>{equipo.category}</span>
+                      <span data-card-category>{equipo.category}</span>
                       <small>{equipo.brand}</small>
                     </div>
 
@@ -204,7 +209,7 @@ const technologyOptions = [
 
                     {
                       equipo.subcategory && (
-                        <div class="equipo-card__subcategory">
+                        <div class="equipo-card__subcategory" data-card-subcategory>
                           {equipo.subcategory}
                         </div>
                       )
@@ -214,8 +219,8 @@ const technologyOptions = [
                   <div class="equipo-card__footer">
                     <div class="equipo-card__tags">
                       {
-                        equipo.tags.slice(0, 3).map((tag) => (
-                          <small>{tag}</small>
+                        equipo.tags.slice(0, 3).map((tag, index) => (
+                          <small data-card-tag={index}>{tag}</small>
                         ))
                       }
                     </div>
@@ -230,6 +235,12 @@ const technologyOptions = [
               );
             })
           }
+        </div>
+
+        <div class="equipos-pagination" data-pagination hidden>
+          <button type="button" data-previous-page>Anterior</button>
+          <span data-page-label aria-live="polite"></span>
+          <button type="button" data-next-page>Siguiente</button>
         </div>
 
         <div class="equipos-empty" data-empty-state hidden>
@@ -265,206 +276,12 @@ const technologyOptions = [
         <a href="/#contacto">
           Consultar por un equipo
         </a>
+        {serieDestacada && <a href={serieDestacada.destino.href}>Consultar por DIJI Serie EPA3+</a>}
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <script>
-  const filtersForm = document.querySelector("[data-equipment-filters]");
-  const equipmentCards = Array.from(
-    document.querySelectorAll("[data-equipment-card]"),
-  );
-  const resultsCount = document.querySelector("[data-results-count]");
-  const resultsLabel = document.querySelector("[data-results-label]");
-  const emptyState = document.querySelector("[data-empty-state]");
-  const activeFilter = document.querySelector("[data-active-filter]");
-
-  const resetButtons = [
-    document.querySelector("[data-reset-filters]"),
-    document.querySelector("[data-reset-filters-secondary]"),
-    document.querySelector("[data-empty-reset]"),
-  ].filter(Boolean);
-
-  const normalizeValue = (value) =>
-    String(value ?? "")
-      .trim()
-      .toLocaleLowerCase("es");
-
-  const getFieldValue = (name) => {
-    if (!(filtersForm instanceof HTMLFormElement)) {
-      return "";
-    }
-
-    const field = filtersForm.elements.namedItem(name);
-
-    if (field instanceof HTMLSelectElement) {
-      return normalizeValue(field.value);
-    }
-
-    return "";
-  };
-
-  const isVideoEnabled = () => {
-    if (!(filtersForm instanceof HTMLFormElement)) {
-      return false;
-    }
-
-    const field = filtersForm.elements.namedItem("video");
-
-    return field instanceof HTMLInputElement && field.checked;
-  };
-
-  const readFiltersFromUrl = () => {
-    if (!(filtersForm instanceof HTMLFormElement)) {
-      return;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-
-    ["rubro", "category", "brand", "technology"].forEach((name) => {
-      const field = filtersForm.elements.namedItem(name);
-      const value = params.get(name) ?? "";
-
-      if (field instanceof HTMLSelectElement) {
-        field.value = value;
-      }
-    });
-
-    const videoField = filtersForm.elements.namedItem("video");
-
-    if (videoField instanceof HTMLInputElement) {
-      videoField.checked = params.get("video") === "1";
-    }
-  };
-
-  const syncFiltersToUrl = () => {
-    if (!(filtersForm instanceof HTMLFormElement)) {
-      return;
-    }
-
-    const url = new URL(window.location.href);
-    const params = new URLSearchParams();
-
-    ["rubro", "category", "brand", "technology"].forEach((name) => {
-      const value = getFieldValue(name);
-
-      if (value) {
-        params.set(name, value);
-      }
-    });
-
-    if (isVideoEnabled()) {
-      params.set("video", "1");
-    }
-
-    url.search = params.toString();
-    window.history.replaceState({}, "", url);
-  };
-
-  const updateCatalog = ({ syncUrl = false } = {}) => {
-    const selectedRubro = getFieldValue("rubro");
-    const selectedCategory = getFieldValue("category");
-    const selectedBrand = getFieldValue("brand");
-    const selectedTechnology = getFieldValue("technology");
-    const selectedVideo = isVideoEnabled();
-
-    let visibleCards = 0;
-
-    equipmentCards.forEach((card) => {
-      if (!(card instanceof HTMLElement)) {
-        return;
-      }
-
-      const cardRubros = normalizeValue(card.dataset.rubros)
-        .split(",")
-        .map((value) => value.trim());
-
-      const cardCategory = normalizeValue(card.dataset.category);
-      const cardBrand = normalizeValue(card.dataset.brand);
-      const cardTechnology = normalizeValue(card.dataset.technology);
-      const cardHasVideo = card.dataset.video === "true";
-
-      const matchesRubro =
-        !selectedRubro || cardRubros.includes(selectedRubro);
-
-      const matchesCategory =
-        !selectedCategory || cardCategory === selectedCategory;
-
-      const matchesBrand =
-        !selectedBrand || cardBrand === selectedBrand;
-
-      const matchesTechnology =
-        !selectedTechnology || cardTechnology === selectedTechnology;
-
-      const matchesVideo = !selectedVideo || cardHasVideo;
-
-      const isVisible =
-        matchesRubro &&
-        matchesCategory &&
-        matchesBrand &&
-        matchesTechnology &&
-        matchesVideo;
-
-      card.hidden = !isVisible;
-
-      if (isVisible) {
-        visibleCards += 1;
-      }
-    });
-
-    const filtersAreActive = Boolean(
-      selectedRubro ||
-        selectedCategory ||
-        selectedBrand ||
-        selectedTechnology ||
-        selectedVideo,
-    );
-
-    if (resultsCount) {
-      resultsCount.textContent = String(visibleCards);
-    }
-
-    if (resultsLabel) {
-      resultsLabel.textContent =
-        visibleCards === 1
-          ? "equipo encontrado"
-          : "equipos encontrados";
-    }
-
-    if (emptyState instanceof HTMLElement) {
-      emptyState.hidden = visibleCards !== 0;
-    }
-
-    if (activeFilter instanceof HTMLElement) {
-      activeFilter.hidden = !filtersAreActive;
-    }
-
-    if (syncUrl) {
-      syncFiltersToUrl();
-    }
-  };
-
-  const resetCatalog = () => {
-    if (!(filtersForm instanceof HTMLFormElement)) {
-      return;
-    }
-
-    filtersForm.reset();
-    updateCatalog({ syncUrl: true });
-  };
-
-  filtersForm?.addEventListener("change", () => updateCatalog({ syncUrl: true }));
-
-  resetButtons.forEach((button) => {
-    button?.addEventListener("click", resetCatalog);
-  });
-
-  readFiltersFromUrl();
-  updateCatalog();
-
-  window.addEventListener("popstate", () => {
-    readFiltersFromUrl();
-    updateCatalog();
-  });
+  import '../../scripts/equipment-catalog.js';
 </script>

@@ -12,8 +12,8 @@ export const equiposEditorial = [
   family: "impresion-editorial",
   subgroup: "inkjet-editorial",
   shortDescription: "Impresora inkjet POD de cuatro colores para producción editorial, con impresión a doble faz, alimentación desde bobina y corte en línea.",
-  longDescription: "La Flora Phenix 440E es una impresora inkjet digital orientada a la producción editorial bajo demanda a cuatro colores en ambas caras. Utiliza cabezales industriales piezoeléctricos, tinta pigmentada al agua e impresión doble faz, con una velocidad máxima de 75 m/min y una velocidad óptima de calidad de 50 m/min. Su configuración incorpora alimentación automática independiente desde bobina, software de control Flora, flujo RIP, corte en línea, apilado desplazado y salida segmentada de bobina a hoja individual. Puede evaluarse para imprentas editoriales, centros de impresión digital y empresas que necesitan producir libros, manuales, publicaciones educativas y trabajos variables con un flujo integrado y escalable.",
-  metaDescription: "Impresora inkjet editorial Flora Phenix 440E, cuatro colores en ambas caras, hasta 75 m/min, con alimentación desde bobina y corte en línea.",
+  longDescription: "La Flora Phenix 440E es una impresora inkjet digital orientada a la producción editorial bajo demanda a cuatro colores en ambas caras. Utiliza cabezales industriales piezoeléctricos, tinta pigmentada al agua e impresión doble faz. Su ficha específica indica una velocidad máxima de 75 m/min y una velocidad óptima de calidad de 50 m/min; otro catálogo de la serie informa hasta 100 m/min, por lo que debe confirmarse la configuración. Incorpora alimentación automática independiente desde bobina, software de control Flora, flujo RIP, corte en línea, apilado desplazado y salida segmentada de bobina a hoja individual. Puede evaluarse para imprentas editoriales, centros de impresión digital y empresas que necesitan producir libros, manuales, publicaciones educativas y trabajos variables con un flujo integrado y escalable.",
+  metaDescription: "Impresora inkjet editorial Flora Phenix 440E, cuatro colores en ambas caras, alimentación desde bobina y corte en línea; consultar velocidad.",
   image: `${imageBase}/flora-phenix-440e-inkjet-editorial.webp`,
   video: "https://www.youtube.com/embed/OW1gARC8MLM",
   videoHeading: "Video de la serie Flora Phenix: muestra la Phenix 440.",
@@ -55,7 +55,7 @@ export const equiposEditorial = [
   },
   {
   title: "Velocidad de producción",
-  text: "Alcanza una velocidad máxima de 75 m/min y una velocidad óptima de calidad de 50 m/min.",
+  text: "La ficha específica indica una velocidad máxima de 75 m/min y 50 m/min en calidad. El catálogo general de la serie indica hasta 100 m/min; confirmar la versión y configuración.",
   },
   {
   title: "Resolución y cabezales",
@@ -184,7 +184,7 @@ export const equiposEditorial = [
   metaDescription: "Rotativa inkjet editorial Flora Phenix440, cuatro colores en ambas caras, hasta 100 m/min, con corte y apilado integrados.",
   image: `${imageBase}/flora-phenix440.webp`,
   video: "https://www.youtube.com/embed/JMoYTDZWnOI",
-  pdf: `${pdfBase}/Flora-Phenix330-Phenix440.pdf`,
+  pdf: `${pdfBase}/Flora-Phenix330-ISD-2026.pdf`,
   pageReady: true,
   featured: false,
   featuredLabel: "Equipo destacado",
@@ -230,7 +230,7 @@ export const equiposEditorial = [
   },
   {
   title: "Ancho de trabajo",
-  text: "Admite bobinas de hasta 465 mm de ancho y proporciona un ancho máximo de impresión de 440 mm.",
+  text: "La ficha específica indica bobinas de hasta 465 mm y un ancho de impresión de 440 mm. El catálogo general indica 460 y 436 mm, respectivamente; confirmar la versión.",
   },
   {
   title: "Compatibilidad con papel",
